@@ -1,0 +1,120 @@
+# slowatcoding.com: Apache config (static single page)
+# Goals: one canonical URL, fast and cacheable, nothing crawlers need is blocked.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+ServerSignature Off
+
+# ---------------------------------------------------------------------------
+# Canonical URL: https, no www, no index.html. Permanent (301) redirects only.
+# ---------------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Never touch ACME / well-known requests (certificate renewals, security.txt)
+  RewriteRule ^\.well-known/ - [L]
+
+  # Keep build sources and tooling off the web (not indexable, not downloadable)
+  RewriteRule ^(src|\.impeccable|\.claude|\.git)(/|$) - [R=404,L]
+  RewriteRule ^(PRODUCT|DESIGN|README)\.md$ - [R=404,L,NC]
+
+  # http -> https (also honours a proxy/CDN in front of Apache)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://slowatcoding.com%{REQUEST_URI} [R=301,L]
+
+  # www -> apex
+  RewriteCond %{HTTP_HOST} ^www\.slowatcoding\.com$ [NC]
+  RewriteRule ^ https://slowatcoding.com%{REQUEST_URI} [R=301,L]
+
+  # /index.html -> /
+  RewriteCond %{THE_REQUEST} \s/+(?:.*/)?index\.html[\s?] [NC]
+  RewriteRule ^(?:(.*)/)?index\.html$ /$1 [R=301,L,NE]
+</IfModule>
+
+# Hidden files (.htaccess, .DS_Store, ...) are never served, except .well-known
+<IfModule mod_authz_core.c>
+  <FilesMatch "^\.(?!well-known)">
+    Require all denied
+  </FilesMatch>
+  <FilesMatch "\.(py|md|bak|orig|swp)$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# MIME types (correct types matter for crawlers and PWA install checks)
+# ---------------------------------------------------------------------------
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType image/svg+xml .svg .svgz
+  AddType font/woff2 .woff2
+  AddType image/x-icon .ico
+  AddType application/xml .xml
+  AddType text/plain .txt
+  AddEncoding gzip .svgz
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# Compression
+# ---------------------------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml
+  AddOutputFilterByType DEFLATE application/javascript text/javascript application/json
+  AddOutputFilterByType DEFLATE application/ld+json application/manifest+json
+  AddOutputFilterByType DEFLATE image/svg+xml image/x-icon
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|css|js|json|webmanifest|xml|svg|txt)$">
+    Header append Vary Accept-Encoding
+  </FilesMatch>
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# Caching. HTML revalidates, so crawlers and visitors see updates quickly.
+# The layout is chosen in the browser, so the HTML itself is the same for all.
+# ---------------------------------------------------------------------------
+FileETag MTime Size
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault                          "access plus 1 week"
+  ExpiresByType text/html                 "access plus 0 seconds"
+  ExpiresByType text/plain                "access plus 1 day"
+  ExpiresByType application/xml           "access plus 1 day"
+  ExpiresByType application/manifest+json "access plus 1 day"
+  ExpiresByType text/css                  "access plus 1 week"
+  ExpiresByType image/png                 "access plus 1 month"
+  ExpiresByType image/svg+xml             "access plus 1 month"
+  ExpiresByType image/x-icon              "access plus 1 month"
+  ExpiresByType font/woff2                "access plus 1 year"
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(css|png|svg|ico)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+
+  # Fonts are same-origin, but allow crawlers/renderers fetching them cross-origin
+  <FilesMatch "\.(woff2)$">
+    Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+
+  # -------------------------------------------------------------------------
+  # Security headers (none of these affect indexing)
+  # -------------------------------------------------------------------------
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" "expr=%{HTTPS} == 'on'"
+  Header unset X-Powered-By
+
+  # Rule of thumb: never send X-Robots-Tag noindex on this site's assets
+  # (CSS, fonts, images and the manifest must stay fetchable for rendering).
+</IfModule>

@@ -1,0 +1,8 @@
+# slowatcoding.com
+# Everything public is open to all crawlers, including CSS, fonts and images,
+# so pages can be rendered exactly as visitors see them.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://slowatcoding.com/sitemap.xml

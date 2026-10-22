@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>slowatcoding — Ledger</title>
+<meta name="description" content="Open-source projects by Abhishek Sawant: Combust, Bookmark, Finio, Tree, Squoosh and Chess Review. Mostly local-first, mostly offline.">
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/shared.css">
+<style>
+  body { background: var(--yellow); }
+  .site-head { background: var(--surface); }
+  html { interpolate-size: allow-keywords; }
+
+  /* ---------- Hero ---------- */
+  .hero { max-width: 1320px; margin: 0 auto; padding: clamp(28px, 5vw, 56px) var(--gutter) clamp(28px, 4vw, 44px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: 24px clamp(24px, 5vw, 72px); align-items: end; }
+  h1.word { font-weight: 800; font-size: clamp(2.7rem, 9.4vw, 6rem); line-height: 1; letter-spacing: -0.045em; font-variation-settings: "opsz" 96; display: flex; flex-wrap: wrap; gap: 0.08em 0.14em; align-items: center; }
+  h1.word span { display: inline-block; padding: 0.02em 0.16em 0.08em; border: var(--bw) solid var(--ink); box-shadow: var(--shadow); }
+  h1.word .w1 { background: var(--surface); transform: rotate(-1.5deg); }
+  h1.word .w2 { background: var(--pink); transform: rotate(2.5deg) translateY(-0.06em); }
+  h1.word .w3 { background: var(--cobalt); color: #fff; transform: rotate(-0.8deg); }
+  .hero-side { max-width: 24rem; padding-bottom: 6px; }
+  .hero-side p { font-size: 1.12rem; line-height: 1.45; }
+  .hero-side p strong { font-weight: 800; }
+  .pointer { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; font-weight: 800; }
+  .pointer svg { width: 28px; height: 28px; animation: nudge 1.8s var(--expo) infinite; }
+  @keyframes nudge { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(6px); } }
+
+  /* ---------- Ledger ---------- */
+  .ledger { border-top: var(--bw) solid var(--ink); background: var(--paper); }
+  .ledger-in { max-width: none; }
+  details.entry { --c: var(--surface); border-bottom: var(--bw) solid var(--ink); background: var(--paper); transition: background 0.3s var(--expo); }
+  details.entry:hover, details.entry[open] { background: var(--c); }
+  details.entry::details-content { block-size: 0; overflow: clip; transition: block-size 0.5s var(--expo), content-visibility 0.5s allow-discrete; }
+  details.entry[open]::details-content { block-size: auto; }
+
+  summary { list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  .sum { max-width: 1320px; margin: 0 auto; padding: clamp(14px, 2.2vw, 26px) var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 14px clamp(14px, 3vw, 40px); align-items: center; }
+  .name { font-weight: 800; font-size: clamp(2.6rem, 9vw, 6rem); line-height: 0.96; letter-spacing: -0.045em; font-variation-settings: "opsz" 96; transition: transform 0.4s var(--expo); transform-origin: left center; }
+  details.entry:hover .name { transform: translateX(10px); }
+  .what { font-family: var(--f-mono); font-size: 0.78rem; font-weight: 600; max-width: 15rem; text-align: right; line-height: 1.4; }
+  .toggle { width: 54px; height: 54px; display: grid; place-items: center; background: var(--surface); border: var(--bw) solid var(--ink); box-shadow: var(--shadow-sm); transition: transform 0.3s var(--spring), background 0.2s; }
+  .toggle i { position: relative; width: 22px; height: 22px; display: block; }
+  .toggle i::before, .toggle i::after { content: ""; position: absolute; background: var(--ink); left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; transition: transform 0.35s var(--spring); }
+  .toggle i::after { transform: rotate(90deg); }
+  summary:hover .toggle { transform: rotate(8deg) scale(1.06); background: var(--ink); }
+  summary:hover .toggle i::before, summary:hover .toggle i::after { background: var(--paper); }
+  details[open] .toggle i::after { transform: rotate(0deg); }
+  summary:focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; }
+  .fork-sticker { position: absolute; transform: rotate(-6deg); background: var(--yellow); border: 2px solid var(--ink); font-family: var(--f-mono); font-size: 0.76rem; font-weight: 700; padding: 3px 8px; margin: -4px 0 0 10px; box-shadow: 2px 2px 0 var(--ink); white-space: nowrap; }
+  .name-wrap { position: relative; min-width: 0; }
+
+  .body { max-width: 1320px; margin: 0 auto; padding: 4px var(--gutter) clamp(28px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px clamp(24px, 6vw, 96px); align-items: start; }
+  .body p.d { font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.4; max-width: 34ch; font-weight: 500; font-variation-settings: "opsz" 24; }
+  .body .addr { display: inline-block; margin-top: 16px; font-family: var(--f-mono); font-size: 0.78rem; background: var(--surface); border: 2px solid var(--ink); padding: 3px 9px; word-break: break-all; }
+  .body .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .body .acts { display: flex; flex-wrap: wrap; gap: 12px 14px; margin-top: 22px; }
+  .glyph { justify-self: end; width: clamp(120px, 18vw, 220px); aspect-ratio: 1; display: grid; place-items: center; background: var(--surface); border: var(--bw) solid var(--ink); box-shadow: var(--shadow-lg); transform: rotate(4deg); }
+  .glyph svg { width: 62%; height: 62%; }
+  details[open] .glyph { animation: pop 0.6s var(--spring) both; }
+  @keyframes pop { from { transform: rotate(-14deg) scale(0.6); } to { transform: rotate(4deg) scale(1); } }
+
+  details.c-finio { --c: var(--mint); }
+  details.c-combust { --c: var(--coral); }
+  details.c-bookmark { --c: var(--pink); }
+  details.c-tree { --c: var(--lavender); }
+  details.c-squoosh { --c: var(--sky); }
+  details.c-chess { --c: var(--yellow); }
+  details.c-chess .glyph, details.c-chess .toggle { background: var(--surface); }
+
+  /* ---------- Close ---------- */
+  .close { background: var(--cobalt); color: #fff; --focus: var(--yellow); padding: clamp(44px, 7vw, 88px) var(--gutter); border-bottom: var(--bw) solid var(--ink); }
+  .close-in { max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; }
+  .close p { font-weight: 800; font-size: clamp(1.8rem, 4.4vw, 3.2rem); letter-spacing: -0.035em; line-height: 1; max-width: 18ch; text-shadow: 3px 3px 0 var(--ink); text-wrap: balance; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; }
+    .sum { grid-template-columns: minmax(0, 1fr) auto; }
+    .what { display: none; }
+    .toggle { width: 46px; height: 46px; }
+    .body { grid-template-columns: 1fr; }
+    .glyph { justify-self: start; width: 84px; order: -1; box-shadow: var(--shadow); }
+  }
+</style>
+</head>
+<body id="top">
+{{SPRITE}}
+{{HEAD}}
+
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <h1 id="h1" class="word" aria-label="slowatcoding"><span class="w1" aria-hidden="true">slow</span><span class="w2" aria-hidden="true">at</span><span class="w3" aria-hidden="true">coding</span></h1>
+    <div class="hero-side">
+      <p><strong>Six open-source projects I built for myself,</strong> mostly local-first, each on its own subdomain.</p>
+      <span class="pointer">Open a row <svg aria-hidden="true"><use href="#i-arrow" transform="rotate(135 12 12)"/></svg></span>
+    </div>
+  </section>
+
+  <section class="ledger" id="projects" aria-label="Projects">
+    <div class="ledger-in">
+
+      <details class="entry c-finio" name="ledger" open>
+        <summary><div class="sum"><div class="name-wrap"><span class="name">Finio</span></div><span class="what">money, kept on<br>your device</span><span class="toggle"><i></i></span></div></summary>
+        <div class="body">
+          <div>
+            <p class="d">Personal finance that stays on your device. Accounts, budgets, goals and loans in rupees, no sign-up, no tracking. Encrypted backup if you want it.</p>
+            <span class="addr">finio.slowatcoding.com</span>
+            <div class="tags"><span class="tag">PWA</span><span class="tag">offline</span><span class="tag">no account</span></div>
+            <div class="acts"><a class="btn btn--ink" href="https://finio.slowatcoding.com/">Open Finio <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/finio"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+          </div>
+          <div class="glyph" aria-hidden="true"><svg><use href="#g-finio"/></svg></div>
+        </div>
+      </details>
+
+      <details class="entry c-combust" name="ledger">
+        <summary><div class="sum"><div class="name-wrap"><span class="name">Combust</span></div><span class="what">fuel tracker for<br>your motorcycle</span><span class="toggle"><i></i></span></div></summary>
+        <div class="body">
+          <div>
+            <p class="d">A fuel tracker for your motorcycle. Log fill-ups, watch mileage and cost, and keep going without a network. An account is optional and only for sync.</p>
+            <span class="addr">combust.slowatcoding.com</span>
+            <div class="tags"><span class="tag">PWA</span><span class="tag">offline</span><span class="tag">optional sync</span></div>
+            <div class="acts"><a class="btn btn--ink" href="https://combust.slowatcoding.com/">Open Combust <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/combust"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+          </div>
+          <div class="glyph" aria-hidden="true"><svg><use href="#g-combust"/></svg></div>
+        </div>
+      </details>
+
+      <details class="entry c-bookmark" name="ledger">
+        <summary><div class="sum"><div class="name-wrap"><span class="name">Bookmark</span></div><span class="what">save a link,<br>keep it</span><span class="toggle"><i></i></span></div></summary>
+        <div class="body">
+          <div>
+            <p class="d">Share a link from any app and it is saved on your device with the title, description and thumbnail fetched for you. Android app and web, no telemetry.</p>
+            <span class="addr">bookmark.slowatcoding.com</span>
+            <div class="tags"><span class="tag">Android</span><span class="tag">PWA</span><span class="tag">local-first</span></div>
+            <div class="acts"><a class="btn btn--ink" href="https://bookmark.slowatcoding.com/">Open Bookmark <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/bookmark"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+          </div>
+          <div class="glyph" aria-hidden="true"><svg><use href="#g-bookmark"/></svg></div>
+        </div>
+      </details>
+
+      <details class="entry c-tree" name="ledger">
+        <summary><div class="sum"><div class="name-wrap"><span class="name">Tree</span></div><span class="what">family tree<br>generator</span><span class="toggle"><i></i></span></div></summary>
+        <div class="body">
+          <div>
+            <p class="d">Draw a family tree on a canvas, search the people, export to JSON, CSV, PNG, PDF, GEDCOM or a printable family book. Your data stays in the browser.</p>
+            <span class="addr">tree.slowatcoding.com</span>
+            <div class="tags"><span class="tag">PWA</span><span class="tag">offline</span><span class="tag">GEDCOM</span></div>
+            <div class="acts"><a class="btn btn--ink" href="https://tree.slowatcoding.com/">Open Tree <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/tree"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+          </div>
+          <div class="glyph" aria-hidden="true"><svg><use href="#g-tree"/></svg></div>
+        </div>
+      </details>
+
+      <details class="entry c-squoosh" name="ledger">
+        <summary><div class="sum"><div class="name-wrap"><span class="name">Squoosh</span><span class="fork-sticker">FORK</span></div><span class="what">image compression,<br>in the browser</span><span class="toggle"><i></i></span></div></summary>
+        <div class="body">
+          <div>
+            <p class="d">Make images smaller with high-quality codecs, right in the browser. Images are compressed locally and never uploaded. My self-hosted copy of Google's open-source app.</p>
+            <span class="addr">squoosh.slowatcoding.com</span>
+            <div class="tags"><span class="tag tag--fork">fork of GoogleChromeLabs/squoosh</span><span class="tag">PWA</span></div>
+            <div class="acts"><a class="btn btn--ink" href="https://squoosh.slowatcoding.com/">Open Squoosh <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/squoosh"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+          </div>
+          <div class="glyph" aria-hidden="true"><svg><use href="#g-squoosh"/></svg></div>
+        </div>
+      </details>
+
+      <details class="entry c-chess" name="ledger">
+        <summary><div class="sum"><div class="name-wrap"><span class="name">Chess Review</span></div><span class="what">chess.com to Lichess,<br>one click</span><span class="toggle"><i></i></span></div></summary>
+        <div class="body">
+          <div>
+            <p class="d">A Chrome extension. On a chess.com game, click the icon and the game is imported into Lichess and opened on its analysis board, ready for a full computer review.</p>
+            <span class="addr">github.com/abhi-sawant/chess-review</span>
+            <div class="tags"><span class="tag">Chrome extension</span><span class="tag">Manifest V3</span></div>
+            <div class="acts"><a class="btn btn--ink" href="https://github.com/abhi-sawant/chess-review"><svg aria-hidden="true"><use href="#i-github"/></svg>Get it on GitHub</a></div>
+          </div>
+          <div class="glyph" aria-hidden="true"><svg><use href="#g-chess"/></svg></div>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="close" aria-label="About the author">
+    <div class="close-in">
+      <p>Curious who keeps making these?</p>
+      <a class="btn btn--pink" href="https://abhisawant.me/">Meet Abhishek at abhisawant.me <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+</main>
+
+{{FOOT}}
+</body>
+</html>

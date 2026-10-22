@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108" role="img" aria-label="slowatcoding">
+<title>slowatcoding - SC monogram</title>
+<rect x="16" y="16" width="84" height="84" fill="#FF4FA3" stroke="#0D0B1E" stroke-width="5"/>
+<rect x="6" y="6" width="84" height="84" fill="#2A3BFF" stroke="#0D0B1E" stroke-width="5"/>
+<path d="M82 37 C82 27 56 26 56 38 C56 52 82 49 82 63 C82 77 54 76 52 66" fill="none" stroke="#FFD92E" stroke-width="10" stroke-linejoin="round" stroke-linecap="butt" transform="translate(-27.3,5) scale(0.9)"/>
+<path d="M81 37 C76 24 52 25 52 51 C52 77 76 78 81 65" fill="none" stroke="#FFD92E" stroke-width="10" stroke-linejoin="round" stroke-linecap="butt" transform="translate(4.2,5) scale(0.9)"/>
+<rect x="60" y="-2" width="26" height="11" fill="#FFFFFF" stroke="#0D0B1E" stroke-width="1.5" stroke-dasharray="3 2.5" fill-opacity="0.85" transform="rotate(8 73 3.5)"/>
+</svg>

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>slowatcoding — Subdomains</title>
+<meta name="description" content="Open-source projects by Abhishek Sawant: Combust, Bookmark, Finio, Tree, Squoosh and Chess Review. Mostly local-first, mostly offline.">
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/shared.css">
+<style>
+  body { background: var(--lavender); }
+  .desk {
+    background-color: var(--lavender);
+    background-image: radial-gradient(var(--ink) 1.6px, transparent 1.7px);
+    background-size: 28px 28px;
+    background-position: 14px 14px;
+    padding: clamp(28px, 4vw, 56px) var(--gutter) clamp(48px, 6vw, 88px);
+    border-bottom: var(--bw) solid var(--ink);
+    overflow: clip;
+  }
+  .stage { position: relative; max-width: 1240px; margin: 0 auto; container-type: inline-size; display: grid; gap: 28px; }
+
+  .win {
+    --c: var(--yellow); --r: 0deg; --dx: 0px; --dy: 0px;
+    position: relative; background: var(--surface);
+    border: var(--bw) solid var(--ink); box-shadow: var(--shadow-lg);
+    transform: translate(var(--dx), var(--dy)) rotate(var(--r));
+    transition: transform 0.5s var(--spring), box-shadow 0.2s;
+  }
+  .win.dragging { transition: none; box-shadow: 14px 14px 0 var(--ink); cursor: grabbing; }
+  .bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 12px; background: var(--c); border-bottom: var(--bw) solid var(--ink);
+    font-weight: 800; font-size: 0.95rem; letter-spacing: -0.01em; cursor: grab; touch-action: none; user-select: none;
+  }
+  .bar .dots { display: flex; gap: 6px; }
+  .bar .dots i { width: 12px; height: 12px; border: 2px solid var(--ink); background: var(--surface); display: block; }
+  .bar .dots i:first-child { background: var(--ink); }
+  .url { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: var(--bw) solid var(--ink); background: var(--paper); }
+  .url a { font-family: var(--f-mono); font-size: 0.78rem; font-weight: 600; text-decoration: none; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; background: var(--surface); border: 2px solid var(--ink); padding: 4px 8px; transition: background 0.2s; }
+  .url a:hover { background: var(--yellow); }
+  .url a b { font-weight: 800; color: var(--cobalt); }
+  .url svg { width: 16px; height: 16px; flex: none; }
+  .wb { padding: 16px 16px 18px; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: start; }
+  .gl { width: 64px; height: 64px; display: grid; place-items: center; background: var(--c); border: var(--bw) solid var(--ink); box-shadow: var(--shadow-sm); }
+  .gl svg { width: 40px; height: 40px; }
+  .win h2 { font-weight: 800; font-size: 1.9rem; line-height: 1; letter-spacing: -0.035em; font-variation-settings: "opsz" 48; align-self: center; }
+  .wb p.d { grid-column: 1 / -1; margin-top: 8px; font-size: 1rem; line-height: 1.45; }
+  .wb .tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .wb .acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+  .w-finio { --c: var(--mint); } .w-combust { --c: var(--coral); } .w-bookmark { --c: var(--pink); }
+  .w-tree { --c: var(--lavender); } .w-squoosh { --c: var(--sky); } .w-chess { --c: var(--yellow); }
+
+  /* readme window */
+  .readme { --c: var(--ink); }
+  .readme .bar { color: var(--paper); }
+  .readme .bar .dots i { border-color: var(--paper); background: transparent; }
+  .readme .bar .dots i:first-child { background: var(--pink); }
+  .readme .rb { padding: clamp(18px, 3vw, 28px); }
+  .readme h1 { font-weight: 800; font-size: clamp(3.4rem, 7.4cqw, 5.6rem); line-height: 0.88; letter-spacing: -0.045em; font-variation-settings: "opsz" 96; text-wrap: balance; }
+  .readme h1 span { background: var(--cobalt); color: #fff; padding: 0 0.1em 0.04em; border: var(--bw) solid var(--ink); display: inline-block; box-shadow: var(--shadow); transform: rotate(-1.5deg); }
+  .readme p { margin-top: 18px; max-width: 34ch; font-size: 1.1rem; }
+  .readme p strong { font-weight: 800; }
+  .status { display: flex; justify-content: space-between; gap: 12px; padding: 6px 14px; border-top: var(--bw) solid var(--ink); background: var(--paper); font-family: var(--f-mono); font-size: 0.76rem; font-weight: 600; }
+
+  .note { background: var(--yellow); border: var(--bw) solid var(--ink); box-shadow: var(--shadow); padding: 14px 16px; font-weight: 700; max-width: 18rem; transform: rotate(3deg); position: relative; }
+  .note::before { content: ""; position: absolute; top: -14px; left: 50%; width: 76px; height: 24px; margin-left: -38px; background: rgba(255,255,255,0.7); border: 2px solid var(--ink); transform: rotate(-3deg); }
+
+  /* mobile / narrow: simple stack with gentle tilt */
+  .win:where(:nth-child(odd)) { --r: -0.8deg; }
+  .win:where(:nth-child(even)) { --r: 0.9deg; }
+  .win .bar { cursor: default; touch-action: auto; }
+
+  /* desktop: pinned desktop with overlap */
+  @media (min-width: 1040px) {
+    .stage { display: block; height: 1180px; }
+    .stage > * { position: absolute; }
+    .win { width: clamp(318px, 28cqw, 360px); }
+    .win .bar { cursor: grab; touch-action: none; }
+    .readme { left: 0; top: 0; width: clamp(440px, 42cqw, 520px); --r: -0.8deg; }
+    .w-finio { left: 46.5cqw; top: 6px; --r: -1.4deg; }
+    .w-combust { left: auto; right: 0; top: 84px; --r: 1.8deg; }
+    .w-bookmark { left: 1%; top: 440px; --r: 1.3deg; }
+    .w-tree { left: 35%; top: 416px; --r: -1.6deg; }
+    .w-squoosh { left: auto; right: 1%; top: 500px; --r: 1.4deg; }
+    .w-chess { left: 22%; top: 810px; width: clamp(340px, 31cqw, 400px); --r: -0.9deg; }
+    .note { left: 62%; top: 960px; }
+  }
+  @media (max-width: 1039px) {
+    .note { justify-self: center; margin-top: 8px; }
+  }
+</style>
+</head>
+<body id="top">
+{{SPRITE}}
+{{HEAD}}
+
+<main id="main">
+  <div class="desk" id="projects">
+    <div class="stage" id="stage">
+
+      <section class="win readme" aria-labelledby="h1">
+        <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>readme.txt</span><span aria-hidden="true" class="mono">slowatcoding.com</span></div>
+        <div class="rb">
+          <h1 id="h1">slow<br>at <span>coding</span></h1>
+          <p><strong>Six open-source things I built for myself.</strong> Each one lives on its own subdomain of this site. Open a window, click the address.</p>
+        </div>
+        <div class="status" aria-hidden="true"><span>6 projects</span><span>all on GitHub</span></div>
+      </section>
+
+      <article class="win w-finio">
+        <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Finio</span><span aria-hidden="true"></span></div>
+        <div class="url"><a href="https://finio.slowatcoding.com/" aria-label="Open Finio at finio.slowatcoding.com"><b>finio</b>.slowatcoding.com</a><svg aria-hidden="true"><use href="#i-external"/></svg></div>
+        <div class="wb">
+          <div class="gl"><svg aria-hidden="true"><use href="#g-finio"/></svg></div><h2>Finio</h2>
+          <p class="d">Personal finance that stays on your device. Budgets, goals and loans in rupees, no sign-up, no tracking.</p>
+          <div class="tags"><span class="tag">PWA</span><span class="tag">offline</span><span class="tag">no account</span></div>
+          <div class="acts"><a class="btn btn--mint btn--sm" href="https://finio.slowatcoding.com/">Open Finio <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper btn--sm" href="https://github.com/abhi-sawant/finio"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+        </div>
+      </article>
+
+      <article class="win w-combust">
+        <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Combust</span><span aria-hidden="true"></span></div>
+        <div class="url"><a href="https://combust.slowatcoding.com/" aria-label="Open Combust at combust.slowatcoding.com"><b>combust</b>.slowatcoding.com</a><svg aria-hidden="true"><use href="#i-external"/></svg></div>
+        <div class="wb">
+          <div class="gl"><svg aria-hidden="true"><use href="#g-combust"/></svg></div><h2>Combust</h2>
+          <p class="d">A fuel tracker for your motorcycle. Log fill-ups, watch mileage and cost, offline. Account only if you want sync.</p>
+          <div class="tags"><span class="tag">PWA</span><span class="tag">offline</span><span class="tag">optional sync</span></div>
+          <div class="acts"><a class="btn btn--mint btn--sm" href="https://combust.slowatcoding.com/">Open Combust <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper btn--sm" href="https://github.com/abhi-sawant/combust"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+        </div>
+      </article>
+
+      <article class="win w-bookmark">
+        <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Bookmark</span><span aria-hidden="true"></span></div>
+        <div class="url"><a href="https://bookmark.slowatcoding.com/" aria-label="Open Bookmark at bookmark.slowatcoding.com"><b>bookmark</b>.slowatcoding.com</a><svg aria-hidden="true"><use href="#i-external"/></svg></div>
+        <div class="wb">
+          <div class="gl"><svg aria-hidden="true"><use href="#g-bookmark"/></svg></div><h2>Bookmark</h2>
+          <p class="d">Share a link from any app and it is saved on your device, with title and thumbnail fetched for you. Android and web.</p>
+          <div class="tags"><span class="tag">Android</span><span class="tag">PWA</span><span class="tag">local-first</span></div>
+          <div class="acts"><a class="btn btn--mint btn--sm" href="https://bookmark.slowatcoding.com/">Open Bookmark <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper btn--sm" href="https://github.com/abhi-sawant/bookmark"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+        </div>
+      </article>
+
+      <article class="win w-tree">
+        <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Tree</span><span aria-hidden="true"></span></div>
+        <div class="url"><a href="https://tree.slowatcoding.com/" aria-label="Open Tree at tree.slowatcoding.com"><b>tree</b>.slowatcoding.com</a><svg aria-hidden="true"><use href="#i-external"/></svg></div>
+        <div class="wb">
+          <div class="gl"><svg aria-hidden="true"><use href="#g-tree"/></svg></div><h2>Tree</h2>
+          <p class="d">A family tree generator. Draw it on a canvas, export to GEDCOM, PDF or a printable family book. Data stays in your browser.</p>
+          <div class="tags"><span class="tag">PWA</span><span class="tag">offline</span><span class="tag">GEDCOM</span></div>
+          <div class="acts"><a class="btn btn--mint btn--sm" href="https://tree.slowatcoding.com/">Open Tree <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper btn--sm" href="https://github.com/abhi-sawant/tree"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+        </div>
+      </article>
+
+      <article class="win w-squoosh">
+        <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Squoosh</span><span aria-hidden="true"></span></div>
+        <div class="url"><a href="https://squoosh.slowatcoding.com/" aria-label="Open Squoosh at squoosh.slowatcoding.com"><b>squoosh</b>.slowatcoding.com</a><svg aria-hidden="true"><use href="#i-external"/></svg></div>
+        <div class="wb">
+          <div class="gl"><svg aria-hidden="true"><use href="#g-squoosh"/></svg></div><h2>Squoosh</h2>
+          <p class="d">Shrink images with high-quality codecs, right in the browser, never uploaded. My self-hosted copy of Google's open-source app.</p>
+          <div class="tags"><span class="tag tag--fork">fork of GoogleChromeLabs/squoosh</span></div>
+          <div class="acts"><a class="btn btn--mint btn--sm" href="https://squoosh.slowatcoding.com/">Open Squoosh <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper btn--sm" href="https://github.com/abhi-sawant/squoosh"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+        </div>
+      </article>
+
+      <article class="win w-chess">
+        <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Chess Review</span><span aria-hidden="true"></span></div>
+        <div class="url"><a href="https://github.com/abhi-sawant/chess-review" aria-label="Chess Review on GitHub"><b>github.com</b>/abhi-sawant/chess-review</a><svg aria-hidden="true"><use href="#i-external"/></svg></div>
+        <div class="wb">
+          <div class="gl"><svg aria-hidden="true"><use href="#g-chess"/></svg></div><h2>Chess Review</h2>
+          <p class="d">A Chrome extension: on a chess.com game, one click sends it to Lichess's analysis board for a full computer review.</p>
+          <div class="tags"><span class="tag">Chrome extension</span><span class="tag">Manifest V3</span></div>
+          <div class="acts"><a class="btn btn--mint btn--sm" href="https://github.com/abhi-sawant/chess-review"><svg aria-hidden="true"><use href="#i-github"/></svg>Get it on GitHub</a></div>
+        </div>
+      </article>
+
+      <p class="note" id="hint">Windows drag by the title bar. Try it.</p>
+    </div>
+  </div>
+</main>
+
+{{FOOT}}
+
+<script>
+(() => {
+  const stage = document.getElementById('stage');
+  const wins = [...stage.querySelectorAll('.win')];
+  const wide = window.matchMedia('(min-width: 1040px)');
+  let z = 10, drag = null;
+
+  wins.forEach((w) => {
+    w.addEventListener('pointerdown', () => { w.style.zIndex = ++z; });
+    const bar = w.querySelector('.bar');
+    bar.addEventListener('pointerdown', (e) => {
+      if (!wide.matches || e.button !== 0) return;
+      bar.setPointerCapture(e.pointerId);
+      drag = { w, bar, id: e.pointerId, sx: e.clientX, sy: e.clientY,
+               ox: parseFloat(w.style.getPropertyValue('--dx')) || 0,
+               oy: parseFloat(w.style.getPropertyValue('--dy')) || 0 };
+      w.classList.add('dragging');
+      w.style.setProperty('--r', '0deg');
+    });
+    bar.addEventListener('pointermove', (e) => {
+      if (!drag || drag.id !== e.pointerId) return;
+      w.style.setProperty('--dx', drag.ox + e.clientX - drag.sx + 'px');
+      w.style.setProperty('--dy', drag.oy + e.clientY - drag.sy + 'px');
+      const hint = document.getElementById('hint');
+      if (hint) hint.hidden = true;
+    });
+    const end = (e) => {
+      if (!drag || drag.id !== e.pointerId) return;
+      w.classList.remove('dragging');
+      w.style.removeProperty('--r');
+      drag = null;
+    };
+    bar.addEventListener('pointerup', end);
+    bar.addEventListener('pointercancel', end);
+  });
+})();
+</script>
+</body>
+</html>

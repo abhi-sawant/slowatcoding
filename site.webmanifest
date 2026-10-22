@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "slowatcoding",
+  "short_name": "slowatcoding",
+  "description": "Open-source personal projects by Abhishek Sawant.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "categories": ["developer", "productivity"],
+  "theme_color": "#2A3BFF",
+  "background_color": "#F1EFFF",
+  "icons": [
+    { "src": "/icon1.png", "sizes": "96x96", "type": "image/png", "purpose": "any" },
+    { "src": "/apple-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "/web-app-manifest-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/web-app-manifest-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

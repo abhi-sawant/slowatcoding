@@ -1,0 +1,32 @@
+# macOS
+.DS_Store
+__MACOSX/
+._*
+
+# Archives
+*.zip
+
+# Tooling / local config
+.impeccable/
+.claude/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Dependencies
+node_modules/
+
+# Python (src/build.py)
+__pycache__/
+*.pyc
+.venv/
+
+# Env files
+.env
+.env.*
+
+# Editor
+.idea/
+.vscode/
+*.swp
