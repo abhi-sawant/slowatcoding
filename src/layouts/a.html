@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>slowatcoding — Home Screen</title>
-<meta name="description" content="Open-source projects by Abhishek Sawant: Combust, Bookmark, Finio, Tree, Squoosh and Chess Review. Mostly local-first, mostly offline.">
+<meta name="description" content="Open-source projects by Abhishek Sawant: Combust, Bookmark, Finio, Tree, Squoosh, Games and Chess Review. Mostly local-first, mostly offline.">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/shared.css">
 <style>
@@ -88,6 +88,7 @@
   .t-finio { --c: var(--mint); }
   .t-tree { --c: var(--lavender); }
   .t-squoosh { --c: var(--sky); }
+  .t-games { --c: var(--coral); }
   .t-chess { --c: var(--yellow); }
 
   /* Detail panels (radio + :has, no JS) */
@@ -99,6 +100,7 @@
   .launcher:has(#r-finio:checked) #p-finio,
   .launcher:has(#r-tree:checked) #p-tree,
   .launcher:has(#r-squoosh:checked) #p-squoosh,
+  .launcher:has(#r-games:checked) #p-games,
   .launcher:has(#r-chess:checked) #p-chess { display: block; }
 
   .panel h2 { font-weight: 800; font-size: clamp(1.7rem, 3vw, 2.3rem); letter-spacing: -0.03em; line-height: 1; font-variation-settings: "opsz" 48; }
@@ -156,7 +158,7 @@
     <div class="hero-copy">
       <h1 id="h1" class="wordmark">slow<br>at <span class="y">coding</span></h1>
       <div class="intro">
-        <p><strong>Six things I built for myself,</strong> slowly. Small apps, mostly local-first, that live on subdomains of this domain.</p>
+        <p><strong>Seven things I built for myself,</strong> slowly. Small apps, mostly local-first, that live on subdomains of this domain.</p>
         <p>Open one, or read the source. It is all on GitHub.</p>
       </div>
       <div class="seal" aria-hidden="true"><span>100% open source</span></div>
@@ -176,6 +178,7 @@
           <input type="radio" name="p" id="r-bookmark"><label class="tile t-bookmark" for="r-bookmark"><svg aria-hidden="true"><use href="#g-bookmark"/></svg><b>Bookmark</b></label>
           <input type="radio" name="p" id="r-tree"><label class="tile t-tree" for="r-tree"><svg aria-hidden="true"><use href="#g-tree"/></svg><b>Tree</b></label>
           <input type="radio" name="p" id="r-squoosh"><label class="tile t-squoosh" for="r-squoosh"><svg aria-hidden="true"><use href="#g-squoosh"/></svg><b>Squoosh</b></label>
+          <input type="radio" name="p" id="r-games"><label class="tile t-games" for="r-games"><svg aria-hidden="true"><use href="#g-games"/></svg><b>Games</b></label>
           <input type="radio" name="p" id="r-chess"><label class="tile t-chess" for="r-chess"><svg aria-hidden="true"><use href="#g-chess"/></svg><b>Chess Review</b></label>
         </div>
 
@@ -215,6 +218,13 @@
             <div class="tags"><span class="tag tag--fork">fork of GoogleChromeLabs/squoosh</span><span class="tag">PWA</span></div>
             <div class="acts"><a class="btn btn--mint" href="https://squoosh.slowatcoding.com/">Open Squoosh <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/squoosh"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
           </article>
+          <article class="panel" id="p-games">
+            <h2>Games</h2>
+            <span class="addr">games.slowatcoding.com</span>
+            <p class="d">Offline puzzle, board and card games in one place: Sudoku, Minesweeper, 2048, Tic-tac-toe and dozens more. Installable PWA and Android app.</p>
+            <div class="tags"><span class="tag">PWA</span><span class="tag">Android</span><span class="tag">offline</span></div>
+            <div class="acts"><a class="btn btn--mint" href="https://games.slowatcoding.com/">Open Games <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/games"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+          </article>
           <article class="panel" id="p-chess">
             <h2>Chess Review</h2>
             <span class="addr">github.com/abhi-sawant/chess-review</span>
@@ -229,8 +239,8 @@
 
   <div class="band" aria-hidden="true">
     <div class="track">
-      <span>Finio</span><span>Combust</span><span>Bookmark</span><span>Tree</span><span>Squoosh</span><span>Chess Review</span>
-      <span>Finio</span><span>Combust</span><span>Bookmark</span><span>Tree</span><span>Squoosh</span><span>Chess Review</span>
+      <span>Finio</span><span>Combust</span><span>Bookmark</span><span>Tree</span><span>Squoosh</span><span>Games</span><span>Chess Review</span>
+      <span>Finio</span><span>Combust</span><span>Bookmark</span><span>Tree</span><span>Squoosh</span><span>Games</span><span>Chess Review</span>
     </div>
   </div>
 
@@ -244,6 +254,7 @@
         <li class="row"><b><svg aria-hidden="true"><use href="#g-bookmark"/></svg>Bookmark</b><span class="mono"><a href="https://bookmark.slowatcoding.com/">bookmark.slowatcoding.com</a></span><span class="links"><a class="icon-link" href="https://github.com/abhi-sawant/bookmark" aria-label="Bookmark source on GitHub"><svg><use href="#i-github"/></svg></a></span></li>
         <li class="row"><b><svg aria-hidden="true"><use href="#g-tree"/></svg>Tree</b><span class="mono"><a href="https://tree.slowatcoding.com/">tree.slowatcoding.com</a></span><span class="links"><a class="icon-link" href="https://github.com/abhi-sawant/tree" aria-label="Tree source on GitHub"><svg><use href="#i-github"/></svg></a></span></li>
         <li class="row"><b><svg aria-hidden="true"><use href="#g-squoosh"/></svg>Squoosh</b><span class="mono"><a href="https://squoosh.slowatcoding.com/">squoosh.slowatcoding.com</a></span><span class="links"><a class="icon-link" href="https://github.com/abhi-sawant/squoosh" aria-label="Squoosh source on GitHub"><svg><use href="#i-github"/></svg></a></span></li>
+        <li class="row"><b><svg aria-hidden="true"><use href="#g-games"/></svg>Games</b><span class="mono"><a href="https://games.slowatcoding.com/">games.slowatcoding.com</a></span><span class="links"><a class="icon-link" href="https://github.com/abhi-sawant/games" aria-label="Games source on GitHub"><svg><use href="#i-github"/></svg></a></span></li>
         <li class="row"><b><svg aria-hidden="true"><use href="#g-chess"/></svg>Chess Review</b><span class="mono"><a href="https://github.com/abhi-sawant/chess-review">github.com/abhi-sawant/chess-review</a></span><span class="links"><a class="icon-link" href="https://github.com/abhi-sawant/chess-review" aria-label="Chess Review source on GitHub"><svg><use href="#i-github"/></svg></a></span></li>
       </ul>
     </div>

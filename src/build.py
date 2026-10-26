@@ -52,6 +52,7 @@ APPS = [
  ("Bookmark","https://bookmark.slowatcoding.com/","https://github.com/abhi-sawant/bookmark","UtilitiesApplication","Local-first link saving for Android and the web, with metadata fetched for you and no telemetry."),
  ("Tree","https://tree.slowatcoding.com/","https://github.com/abhi-sawant/tree","LifestyleApplication","A family tree generator with export to JSON, CSV, PNG, PDF, GEDCOM and a printable family book. Data stays in the browser."),
  ("Squoosh","https://squoosh.slowatcoding.com/","https://github.com/abhi-sawant/squoosh","MultimediaApplication","Fork of GoogleChromeLabs/squoosh: make images smaller with high-quality codecs, right in the browser."),
+ ("Games","https://games.slowatcoding.com/","https://github.com/abhi-sawant/games","GameApplication","Offline puzzle, board and card games in one place: Sudoku, Minesweeper, 2048, Tic-tac-toe and dozens more. Installable PWA and Android app."),
  ("Chess Review","https://github.com/abhi-sawant/chess-review","https://github.com/abhi-sawant/chess-review","BrowserApplication","A Chrome extension that sends a chess.com game to Lichess for a full computer review."),
 ]
 person = {"@type":"Person","@id":"https://slowatcoding.com/#author","name":"Abhishek Sawant","alternateName":"slowatcoding","url":"https://abhisawant.me/",
@@ -72,8 +73,8 @@ page = f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>slowatcoding: personal projects by Abhishek Sawant</title>
-<meta name="description" content="Open-source personal projects by Abhishek Sawant: Combust, Bookmark, Finio, Tree, Squoosh and Chess Review. Mostly local-first, mostly offline.">
-<meta name="keywords" content="slowatcoding, Abhishek Sawant, open source, side projects, PWA, local-first, offline-first, Combust, Bookmark, Finio, Tree, Squoosh, Chess Review">
+<meta name="description" content="Open-source personal projects by Abhishek Sawant: Combust, Bookmark, Finio, Tree, Squoosh, Games and Chess Review. Mostly local-first, mostly offline.">
+<meta name="keywords" content="slowatcoding, Abhishek Sawant, open source, side projects, PWA, local-first, offline-first, Combust, Bookmark, Finio, Tree, Squoosh, Games, Chess Review">
 <meta name="author" content="Abhishek Sawant">
 <meta name="creator" content="Abhishek Sawant">
 <meta name="publisher" content="Abhishek Sawant">
@@ -102,7 +103,7 @@ page = f"""<!doctype html>
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://slowatcoding.com/">
 <meta property="og:title" content="slowatcoding: personal projects by Abhishek Sawant">
-<meta property="og:description" content="Open-source personal projects by Abhishek Sawant: Combust, Bookmark, Finio, Tree, Squoosh and Chess Review. Mostly local-first, mostly offline.">
+<meta property="og:description" content="Open-source personal projects by Abhishek Sawant: Combust, Bookmark, Finio, Tree, Squoosh, Games and Chess Review. Mostly local-first, mostly offline.">
 <meta property="og:image" content="https://slowatcoding.com/og-image.png">
 <meta property="og:image:secure_url" content="https://slowatcoding.com/og-image.png">
 <meta property="og:image:type" content="image/png">
@@ -115,7 +116,7 @@ page = f"""<!doctype html>
 <meta name="twitter:creator" content="@slowpankha">
 <meta name="twitter:url" content="https://slowatcoding.com/">
 <meta name="twitter:title" content="slowatcoding: personal projects by Abhishek Sawant">
-<meta name="twitter:description" content="Open-source personal projects by Abhishek Sawant: Combust, Bookmark, Finio, Tree, Squoosh and Chess Review. Mostly local-first, mostly offline.">
+<meta name="twitter:description" content="Open-source personal projects by Abhishek Sawant: Combust, Bookmark, Finio, Tree, Squoosh, Games and Chess Review. Mostly local-first, mostly offline.">
 <meta name="twitter:image" content="https://slowatcoding.com/og-image.png">
 <meta name="twitter:image:alt" content="The slowatcoding logo: a yellow SC monogram on a cobalt square with a pink offset shadow.">
 

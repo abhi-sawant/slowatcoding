@@ -35,6 +35,7 @@ Projects to list (name, live URL, repo, facts taken from each README / live page
 - **Finio**: https://finio.slowatcoding.com/ , github.com/abhi-sawant/finio. Privacy-first personal finance tracker in the browser, INR-native, offline, no account, no tracking, optional end-to-end-encrypted backup.
 - **Tree**: https://tree.slowatcoding.com/ , github.com/abhi-sawant/tree. Family Tree Generator: local-first canvas tree builder, exports JSON, CSV, PNG/PDF, GEDCOM and a printable family book. IndexedDB, installable PWA.
 - **Squoosh**: https://squoosh.slowatcoding.com/ , github.com/abhi-sawant/squoosh. A fork of GoogleChromeLabs/squoosh (Apache-2.0), self-hosted. Must be labelled as a fork. The user wrote "Sqoosh" in the brief; the subdomain and repo are "squoosh".
+- **Games**: https://games.slowatcoding.com/ , github.com/abhi-sawant/games. Offline puzzle, board and card games (Sudoku, Minesweeper, 2048, Tic-tac-toe and dozens more). Installable PWA, also ships as an Android app via Capacitor.
 - **Chess Review**: github.com/abhi-sawant/chess-review. No hosted URL. Chrome extension (Manifest V3): sends a chess.com game to Lichess analysis in one click. Repo only; do not invent a live link or store listing.
 
 Constraints: single page; list should be easy to extend as projects are added; Chess Review has no live link and its card must work with repo-only.
