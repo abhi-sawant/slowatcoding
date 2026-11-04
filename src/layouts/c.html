@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>slowatcoding — Subdomains</title>
-<meta name="description" content="Open-source projects by Abhishek Sawant: Combust, Bookmark, Finio, Tree, Squoosh, Games and Chess Review. Mostly local-first, mostly offline.">
+<meta name="description" content="Open-source projects by Abhishek Sawant: Combust, Bookmark, Finio, Tree, Squoosh, Games, Scrappy and Chess Review. Mostly local-first, mostly offline.">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/shared.css">
 <style>
@@ -50,7 +50,7 @@
   .wb .acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 
   .w-finio { --c: var(--mint); } .w-combust { --c: var(--coral); } .w-bookmark { --c: var(--pink); }
-  .w-tree { --c: var(--lavender); } .w-squoosh { --c: var(--sky); } .w-chess { --c: var(--yellow); } .w-games { --c: var(--coral); }
+  .w-tree { --c: var(--lavender); } .w-squoosh { --c: var(--sky); } .w-chess { --c: var(--yellow); } .w-games { --c: var(--coral); } .w-scrappy { --c: var(--pink); }
 
   /* readme window */
   .readme { --c: var(--ink); }
@@ -74,7 +74,7 @@
 
   /* desktop: pinned desktop with overlap */
   @media (min-width: 1040px) {
-    .stage { display: block; height: 1340px; }
+    .stage { display: block; height: 1500px; }
     .stage > * { position: absolute; }
     .win { width: clamp(318px, 28cqw, 360px); }
     .win .bar { cursor: grab; touch-action: none; }
@@ -86,7 +86,8 @@
     .w-squoosh { left: auto; right: 1%; top: 500px; --r: 1.4deg; }
     .w-chess { left: 22%; top: 810px; width: clamp(340px, 31cqw, 400px); --r: -0.9deg; }
     .w-games { left: auto; right: 1%; top: 930px; --r: -1.1deg; }
-    .note { left: 4%; top: 1230px; }
+    .w-scrappy { left: 38%; top: 1150px; --r: 1.2deg; }
+    .note { left: 4%; top: 1390px; }
   }
   @media (max-width: 1039px) {
     .note { justify-self: center; margin-top: 8px; }
@@ -105,9 +106,9 @@
         <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>readme.txt</span><span aria-hidden="true" class="mono">slowatcoding.com</span></div>
         <div class="rb">
           <h1 id="h1">slow<br>at <span>coding</span></h1>
-          <p><strong>Seven open-source things I built for myself.</strong> Each one lives on its own subdomain of this site. Open a window, click the address.</p>
+          <p><strong>Eight open-source things I built for myself.</strong> Each one lives on its own subdomain of this site. Open a window, click the address.</p>
         </div>
-        <div class="status" aria-hidden="true"><span>7 projects</span><span>all on GitHub</span></div>
+        <div class="status" aria-hidden="true"><span>8 projects</span><span>all on GitHub</span></div>
       </section>
 
       <article class="win w-finio">
@@ -173,6 +174,17 @@
           <p class="d">Offline puzzle, board and card games: Sudoku, Minesweeper, 2048 and dozens more. Installable, and on Android too.</p>
           <div class="tags"><span class="tag">PWA</span><span class="tag">Android</span><span class="tag">offline</span></div>
           <div class="acts"><a class="btn btn--mint btn--sm" href="https://games.slowatcoding.com/">Open Games <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper btn--sm" href="https://github.com/abhi-sawant/games"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+        </div>
+      </article>
+
+      <article class="win w-scrappy">
+        <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Scrappy</span><span aria-hidden="true"></span></div>
+        <div class="url"><a href="https://scrappy.slowatcoding.com/" aria-label="Open Scrappy at scrappy.slowatcoding.com"><b>scrappy</b>.slowatcoding.com</a><svg aria-hidden="true"><use href="#i-external"/></svg></div>
+        <div class="wb">
+          <div class="gl"><svg aria-hidden="true"><use href="#g-scrappy"/></svg></div><h2>Scrappy</h2>
+          <p class="d">Photo dumps that keep going when you swipe. Scrapbook templates cut into Instagram carousel slides, all on your device.</p>
+          <div class="tags"><span class="tag">PWA</span><span class="tag">offline</span></div>
+          <div class="acts"><a class="btn btn--mint btn--sm" href="https://scrappy.slowatcoding.com/">Open Scrappy <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper btn--sm" href="https://github.com/abhi-sawant/scrappy"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
         </div>
       </article>
 
