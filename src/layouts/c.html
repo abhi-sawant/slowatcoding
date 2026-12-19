@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>slowatcoding — Subdomains</title>
-<meta name="description" content="Open-source projects by Abhishek Sawant: Combust, Bookmark, Finio, Tree, Squoosh, Games, Scrappy and Chess Review. Mostly local-first, mostly offline.">
+<meta name="description" content="Open-source projects by Abhishek Sawant: Finio, Chess Stats, Combust, Bookmark, Tree, Squoosh, Games and Scrappy. Mostly local-first, mostly offline.">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/shared.css">
 <style>
@@ -52,6 +52,21 @@
   .w-finio { --c: var(--mint); } .w-combust { --c: var(--coral); } .w-bookmark { --c: var(--pink); }
   .w-tree { --c: var(--lavender); } .w-squoosh { --c: var(--sky); } .w-chess { --c: var(--yellow); } .w-games { --c: var(--coral); } .w-scrappy { --c: var(--pink); }
 
+  /* tiers */
+  .win--flag { box-shadow: 12px 12px 0 var(--ink); }
+  .win--flag .wb { padding: 20px 20px 22px; }
+  .win--flag .gl { width: 80px; height: 80px; }
+  .win--flag .gl svg { width: 52px; height: 52px; }
+  .win--flag h2 { font-size: 2.4rem; }
+  .win--flag .wb p.d { font-size: 1.05rem; }
+  .win--small { box-shadow: var(--shadow); }
+  .win--small .bar { padding-block: 6px; font-size: 0.88rem; }
+  .win--small .wb { padding: 12px 12px 14px; gap: 4px 10px; }
+  .win--small .gl { width: 46px; height: 46px; }
+  .win--small .gl svg { width: 30px; height: 30px; }
+  .win--small h2 { font-size: 1.4rem; }
+  .win--small .wb p.d { font-size: 0.92rem; margin-top: 6px; }
+
   /* readme window */
   .readme { --c: var(--ink); }
   .readme .bar { color: var(--paper); }
@@ -74,20 +89,22 @@
 
   /* desktop: pinned desktop with overlap */
   @media (min-width: 1040px) {
-    .stage { display: block; height: 1500px; }
+    .stage { display: block; height: 1480px; }
     .stage > * { position: absolute; }
-    .win { width: clamp(318px, 28cqw, 360px); }
+    .win { width: clamp(300px, 27cqw, 340px); }
+    .win--flag { width: clamp(300px, 28cqw, 368px); }
+    .win--small { width: clamp(272px, 24cqw, 300px); }
     .win .bar { cursor: grab; touch-action: none; }
-    .readme { left: 0; top: 0; width: clamp(440px, 42cqw, 520px); --r: -0.8deg; }
-    .w-finio { left: 46.5cqw; top: 6px; --r: -1.4deg; }
-    .w-combust { left: auto; right: 0; top: 84px; --r: 1.8deg; }
-    .w-bookmark { left: 1%; top: 440px; --r: 1.3deg; }
-    .w-tree { left: 35%; top: 416px; --r: -1.6deg; }
-    .w-squoosh { left: auto; right: 1%; top: 500px; --r: 1.4deg; }
-    .w-chess { left: 22%; top: 810px; width: clamp(340px, 31cqw, 400px); --r: -0.9deg; }
-    .w-games { left: auto; right: 1%; top: 930px; --r: -1.1deg; }
-    .w-scrappy { left: 38%; top: 1150px; --r: 1.2deg; }
-    .note { left: 4%; top: 1390px; }
+    .readme { left: 0; top: 0; width: clamp(380px, 40cqw, 500px); --r: -0.8deg; }
+    .w-finio { left: 42cqw; top: 6px; --r: -1.2deg; }
+    .w-chess { left: auto; right: 0; top: 70px; --r: 1.4deg; }
+    .w-combust { left: 2%; top: 470px; --r: 1.3deg; }
+    .w-bookmark { left: 31%; top: 540px; --r: -1.4deg; }
+    .w-tree { left: auto; right: 2%; top: 620px; --r: 1.6deg; }
+    .w-squoosh { left: 6%; top: 900px; --r: -1.2deg; }
+    .w-games { left: 33%; top: 960px; --r: 1.1deg; }
+    .w-scrappy { left: auto; right: 6%; top: 960px; --r: -1.3deg; }
+    .note { left: 1%; top: 1350px; }
   }
   @media (max-width: 1039px) {
     .note { justify-self: center; margin-top: 8px; }
@@ -111,7 +128,7 @@
         <div class="status" aria-hidden="true"><span>8 projects</span><span>all on GitHub</span></div>
       </section>
 
-      <article class="win w-finio">
+      <article class="win win--flag w-finio">
         <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Finio</span><span aria-hidden="true"></span></div>
         <div class="url"><a href="https://finio.slowatcoding.com/" aria-label="Open Finio at finio.slowatcoding.com"><b>finio</b>.slowatcoding.com</a><svg aria-hidden="true"><use href="#i-external"/></svg></div>
         <div class="wb">
@@ -122,7 +139,18 @@
         </div>
       </article>
 
-      <article class="win w-combust">
+      <article class="win win--flag w-chess">
+        <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Chess Stats</span><span aria-hidden="true"></span></div>
+        <div class="url"><a href="https://chess.slowatcoding.com/" aria-label="Open Chess Stats at chess.slowatcoding.com"><b>chess</b>.slowatcoding.com</a><svg aria-hidden="true"><use href="#i-external"/></svg></div>
+        <div class="wb">
+          <div class="gl"><svg aria-hidden="true"><use href="#g-chess"/></svg></div><h2>Chess Stats</h2>
+          <p class="d">A private home for your chess games. Import from Chess.com, Lichess or PGN, see where you win and lose, review with Stockfish 19 and train on 5.6 million puzzles.</p>
+          <div class="tags"><span class="tag">PWA</span><span class="tag">offline</span><span class="tag">no account needed</span></div>
+          <div class="acts"><a class="btn btn--mint btn--sm" href="https://chess.slowatcoding.com/">Open Chess Stats <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper btn--sm" href="https://github.com/abhi-sawant/chess"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+        </div>
+      </article>
+
+      <article class="win win--mid w-combust">
         <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Combust</span><span aria-hidden="true"></span></div>
         <div class="url"><a href="https://combust.slowatcoding.com/" aria-label="Open Combust at combust.slowatcoding.com"><b>combust</b>.slowatcoding.com</a><svg aria-hidden="true"><use href="#i-external"/></svg></div>
         <div class="wb">
@@ -133,7 +161,7 @@
         </div>
       </article>
 
-      <article class="win w-bookmark">
+      <article class="win win--mid w-bookmark">
         <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Bookmark</span><span aria-hidden="true"></span></div>
         <div class="url"><a href="https://bookmark.slowatcoding.com/" aria-label="Open Bookmark at bookmark.slowatcoding.com"><b>bookmark</b>.slowatcoding.com</a><svg aria-hidden="true"><use href="#i-external"/></svg></div>
         <div class="wb">
@@ -144,7 +172,7 @@
         </div>
       </article>
 
-      <article class="win w-tree">
+      <article class="win win--small w-tree">
         <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Tree</span><span aria-hidden="true"></span></div>
         <div class="url"><a href="https://tree.slowatcoding.com/" aria-label="Open Tree at tree.slowatcoding.com"><b>tree</b>.slowatcoding.com</a><svg aria-hidden="true"><use href="#i-external"/></svg></div>
         <div class="wb">
@@ -155,7 +183,7 @@
         </div>
       </article>
 
-      <article class="win w-squoosh">
+      <article class="win win--small w-squoosh">
         <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Squoosh</span><span aria-hidden="true"></span></div>
         <div class="url"><a href="https://squoosh.slowatcoding.com/" aria-label="Open Squoosh at squoosh.slowatcoding.com"><b>squoosh</b>.slowatcoding.com</a><svg aria-hidden="true"><use href="#i-external"/></svg></div>
         <div class="wb">
@@ -166,7 +194,7 @@
         </div>
       </article>
 
-      <article class="win w-games">
+      <article class="win win--small w-games">
         <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Games</span><span aria-hidden="true"></span></div>
         <div class="url"><a href="https://games.slowatcoding.com/" aria-label="Open Games at games.slowatcoding.com"><b>games</b>.slowatcoding.com</a><svg aria-hidden="true"><use href="#i-external"/></svg></div>
         <div class="wb">
@@ -177,7 +205,7 @@
         </div>
       </article>
 
-      <article class="win w-scrappy">
+      <article class="win win--small w-scrappy">
         <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Scrappy</span><span aria-hidden="true"></span></div>
         <div class="url"><a href="https://scrappy.slowatcoding.com/" aria-label="Open Scrappy at scrappy.slowatcoding.com"><b>scrappy</b>.slowatcoding.com</a><svg aria-hidden="true"><use href="#i-external"/></svg></div>
         <div class="wb">
@@ -185,17 +213,6 @@
           <p class="d">Photo dumps that keep going when you swipe. Scrapbook templates cut into Instagram carousel slides, all on your device.</p>
           <div class="tags"><span class="tag">PWA</span><span class="tag">offline</span></div>
           <div class="acts"><a class="btn btn--mint btn--sm" href="https://scrappy.slowatcoding.com/">Open Scrappy <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper btn--sm" href="https://github.com/abhi-sawant/scrappy"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
-        </div>
-      </article>
-
-      <article class="win w-chess">
-        <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Chess Review</span><span aria-hidden="true"></span></div>
-        <div class="url"><a href="https://github.com/abhi-sawant/chess-review" aria-label="Chess Review on GitHub"><b>github.com</b>/abhi-sawant/chess-review</a><svg aria-hidden="true"><use href="#i-external"/></svg></div>
-        <div class="wb">
-          <div class="gl"><svg aria-hidden="true"><use href="#g-chess"/></svg></div><h2>Chess Review</h2>
-          <p class="d">A Chrome extension: on a chess.com game, one click sends it to Lichess's analysis board for a full computer review.</p>
-          <div class="tags"><span class="tag">Chrome extension</span><span class="tag">Manifest V3</span></div>
-          <div class="acts"><a class="btn btn--mint btn--sm" href="https://github.com/abhi-sawant/chess-review"><svg aria-hidden="true"><use href="#i-github"/></svg>Get it on GitHub</a></div>
         </div>
       </article>
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>slowatcoding — Ledger</title>
-<meta name="description" content="Open-source projects by Abhishek Sawant: Combust, Bookmark, Finio, Tree, Squoosh, Games, Scrappy and Chess Review. Mostly local-first, mostly offline.">
+<meta name="description" content="Open-source projects by Abhishek Sawant: Finio, Chess Stats, Combust, Bookmark, Tree, Squoosh, Games and Scrappy. Mostly local-first, mostly offline.">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/shared.css">
 <style>
@@ -50,6 +50,16 @@
   summary:focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; }
   .fork-sticker { position: absolute; transform: rotate(-6deg); background: var(--yellow); border: 2px solid var(--ink); font-family: var(--f-mono); font-size: 0.76rem; font-weight: 700; padding: 3px 8px; margin: -4px 0 0 10px; box-shadow: 2px 2px 0 var(--ink); white-space: nowrap; }
   .name-wrap { position: relative; min-width: 0; }
+
+  /* ---------- Flagship rows are full size and coloured, the rest step down ---------- */
+  details.entry--flag { background: var(--c); }
+  details.entry--flag .sum { padding-block: clamp(20px, 3vw, 36px); }
+  details.entry--mid .name { font-size: clamp(2.2rem, 6.2vw, 4.2rem); }
+  details.entry--small .name { font-size: clamp(1.8rem, 4.6vw, 2.9rem); }
+  details.entry--small .sum { padding-block: clamp(10px, 1.6vw, 16px); }
+  details.entry--small .toggle { width: 44px; height: 44px; }
+  details.entry--small .toggle i { width: 18px; height: 18px; }
+  details.entry--small .glyph { width: clamp(100px, 13vw, 160px); }
 
   .body { max-width: 1320px; margin: 0 auto; padding: 4px var(--gutter) clamp(28px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px clamp(24px, 6vw, 96px); align-items: start; }
   .body p.d { font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.4; max-width: 34ch; font-weight: 500; font-variation-settings: "opsz" 24; }
@@ -102,7 +112,7 @@
   <section class="ledger" id="projects" aria-label="Projects">
     <div class="ledger-in">
 
-      <details class="entry c-finio" name="ledger" open>
+      <details class="entry entry--flag c-finio" name="ledger" open>
         <summary><div class="sum"><div class="name-wrap"><span class="name">Finio</span></div><span class="what">money, kept on<br>your device</span><span class="toggle"><i></i></span></div></summary>
         <div class="body">
           <div>
@@ -115,7 +125,20 @@
         </div>
       </details>
 
-      <details class="entry c-combust" name="ledger">
+      <details class="entry entry--flag c-chess" name="ledger">
+        <summary><div class="sum"><div class="name-wrap"><span class="name">Chess Stats</span></div><span class="what">your chess games,<br>reviewed privately</span><span class="toggle"><i></i></span></div></summary>
+        <div class="body">
+          <div>
+            <p class="d">A private home for all your chess games. Import from Chess.com, Lichess or any PGN, see where you win and lose, review with Stockfish 19 on your device and train on 5.6 million Lichess puzzles.</p>
+            <span class="addr">chess.slowatcoding.com</span>
+            <div class="tags"><span class="tag">PWA</span><span class="tag">offline</span><span class="tag">no account needed</span><span class="tag">Stockfish 19</span></div>
+            <div class="acts"><a class="btn btn--ink" href="https://chess.slowatcoding.com/">Open Chess Stats <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/chess"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+          </div>
+          <div class="glyph" aria-hidden="true"><svg><use href="#g-chess"/></svg></div>
+        </div>
+      </details>
+
+      <details class="entry entry--mid c-combust" name="ledger">
         <summary><div class="sum"><div class="name-wrap"><span class="name">Combust</span></div><span class="what">fuel tracker for<br>your motorcycle</span><span class="toggle"><i></i></span></div></summary>
         <div class="body">
           <div>
@@ -128,7 +151,7 @@
         </div>
       </details>
 
-      <details class="entry c-bookmark" name="ledger">
+      <details class="entry entry--mid c-bookmark" name="ledger">
         <summary><div class="sum"><div class="name-wrap"><span class="name">Bookmark</span></div><span class="what">save a link,<br>keep it</span><span class="toggle"><i></i></span></div></summary>
         <div class="body">
           <div>
@@ -141,7 +164,7 @@
         </div>
       </details>
 
-      <details class="entry c-tree" name="ledger">
+      <details class="entry entry--small c-tree" name="ledger">
         <summary><div class="sum"><div class="name-wrap"><span class="name">Tree</span></div><span class="what">family tree<br>generator</span><span class="toggle"><i></i></span></div></summary>
         <div class="body">
           <div>
@@ -154,7 +177,7 @@
         </div>
       </details>
 
-      <details class="entry c-squoosh" name="ledger">
+      <details class="entry entry--small c-squoosh" name="ledger">
         <summary><div class="sum"><div class="name-wrap"><span class="name">Squoosh</span><span class="fork-sticker">FORK</span></div><span class="what">image compression,<br>in the browser</span><span class="toggle"><i></i></span></div></summary>
         <div class="body">
           <div>
@@ -167,7 +190,7 @@
         </div>
       </details>
 
-      <details class="entry c-games" name="ledger">
+      <details class="entry entry--small c-games" name="ledger">
         <summary><div class="sum"><div class="name-wrap"><span class="name">Games</span></div><span class="what">puzzles and board games,<br>offline</span><span class="toggle"><i></i></span></div></summary>
         <div class="body">
           <div>
@@ -180,7 +203,7 @@
         </div>
       </details>
 
-      <details class="entry c-scrappy" name="ledger">
+      <details class="entry entry--small c-scrappy" name="ledger">
         <summary><div class="sum"><div class="name-wrap"><span class="name">Scrappy</span></div><span class="what">photo dumps into<br>carousel slides</span><span class="toggle"><i></i></span></div></summary>
         <div class="body">
           <div>
@@ -190,19 +213,6 @@
             <div class="acts"><a class="btn btn--ink" href="https://scrappy.slowatcoding.com/">Open Scrappy <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/scrappy"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
           </div>
           <div class="glyph" aria-hidden="true"><svg><use href="#g-scrappy"/></svg></div>
-        </div>
-      </details>
-
-      <details class="entry c-chess" name="ledger">
-        <summary><div class="sum"><div class="name-wrap"><span class="name">Chess Review</span></div><span class="what">chess.com to Lichess,<br>one click</span><span class="toggle"><i></i></span></div></summary>
-        <div class="body">
-          <div>
-            <p class="d">A Chrome extension. On a chess.com game, click the icon and the game is imported into Lichess and opened on its analysis board, ready for a full computer review.</p>
-            <span class="addr">github.com/abhi-sawant/chess-review</span>
-            <div class="tags"><span class="tag">Chrome extension</span><span class="tag">Manifest V3</span></div>
-            <div class="acts"><a class="btn btn--ink" href="https://github.com/abhi-sawant/chess-review"><svg aria-hidden="true"><use href="#i-github"/></svg>Get it on GitHub</a></div>
-          </div>
-          <div class="glyph" aria-hidden="true"><svg><use href="#g-chess"/></svg></div>
         </div>
       </details>
 

@@ -37,9 +37,14 @@ Projects to list (name, live URL, repo, facts taken from each README / live page
 - **Squoosh**: https://squoosh.slowatcoding.com/ , github.com/abhi-sawant/squoosh. A fork of GoogleChromeLabs/squoosh (Apache-2.0), self-hosted. Must be labelled as a fork. The user wrote "Sqoosh" in the brief; the subdomain and repo are "squoosh".
 - **Games**: https://games.slowatcoding.com/ , github.com/abhi-sawant/games. Offline puzzle, board and card games (Sudoku, Minesweeper, 2048, Tic-tac-toe and dozens more). Installable PWA, also ships as an Android app via Capacitor.
 - **Scrappy**: https://scrappy.slowatcoding.com/ , github.com/abhi-sawant/scrappy. Carousel maker: scrapbook templates designed as one continuous panorama, exported as 1080-wide PNG slides (1:1 or 4:5) for Instagram carousels; photos stay on device (IndexedDB). Vanilla JS installable PWA.
-- **Chess Review**: github.com/abhi-sawant/chess-review. No hosted URL. Chrome extension (Manifest V3): sends a chess.com game to Lichess analysis in one click. Repo only; do not invent a live link or store listing.
+- **Chess Stats**: https://chess.slowatcoding.com/ , github.com/abhi-sawant/chess. A private home for all your chess games: import from Chess.com, Lichess or any PGN, see where you win and lose, review games with Stockfish 19 on device, train on 5.6 million Lichess puzzles. Runs and stores everything in the browser, no account needed (optional account only for sync), no analytics, installable and offline. Replaces the retired Chess Review extension, which is no longer listed.
 
-Constraints: single page; list should be easy to extend as projects are added; Chess Review has no live link and its card must work with repo-only.
+Tiers (stated by the user, binding). They are internal names for hierarchy only and must never appear as text on the site; each layout shows the hierarchy through size, colour and order alone:
+- **Flagship**: Finio, Chess Stats.
+- **Mid-size**: Combust, Bookmark.
+- **Ease of life**: Tree, Squoosh, Games, Scrappy.
+
+Constraints: single page; list should be easy to extend as projects are added; a new project must be given a tier.
 
 ## Brand Commitments
 

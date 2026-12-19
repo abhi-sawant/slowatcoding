@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>slowatcoding — Home Screen</title>
-<meta name="description" content="Open-source projects by Abhishek Sawant: Combust, Bookmark, Finio, Tree, Squoosh, Games, Scrappy and Chess Review. Mostly local-first, mostly offline.">
+<meta name="description" content="Open-source projects by Abhishek Sawant: Finio, Chess Stats, Combust, Bookmark, Tree, Squoosh, Games and Scrappy. Mostly local-first, mostly offline.">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/shared.css">
 <style>
@@ -64,17 +64,26 @@
   .dock-title { padding: 18px 18px 0; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; }
   .dock-title span { font-weight: 500; color: var(--muted); font-size: 0.95rem; }
 
-  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 16px 18px 20px; }
+  .tiles { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; padding: 16px 18px 20px; }
   .tiles input { position: absolute; opacity: 0; pointer-events: none; }
   .tile {
     --c: var(--yellow);
+    grid-column: span 6;
     position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 10px;
-    min-height: 118px; padding: 12px 12px 10px; cursor: pointer;
+    min-height: 104px; padding: 12px 12px 10px; cursor: pointer;
     background: var(--c); border: var(--bw) solid var(--ink); box-shadow: var(--shadow-sm);
     transition: transform 0.22s var(--expo), box-shadow 0.22s var(--expo);
   }
-  .tile svg { width: 46px; height: 46px; transition: transform 0.3s var(--spring); }
+  .tile svg { width: 42px; height: 42px; transition: transform 0.3s var(--spring); }
   .tile b { font-weight: 800; font-size: 1.02rem; line-height: 1; letter-spacing: -0.01em; }
+  /* Flagship: biggest tiles and a heavier shadow */
+  .tile--flag { min-height: 150px; padding: 14px 14px 12px; box-shadow: var(--shadow); }
+  .tile--flag svg { width: 58px; height: 58px; }
+  .tile--flag b { font-size: clamp(1.3rem, 2vw, 1.6rem); letter-spacing: -0.025em; }
+  /* Ease of life: four small tiles in one row */
+  .tile--small { grid-column: span 3; min-height: 84px; padding: 10px 10px 8px; gap: 8px; box-shadow: 2px 2px 0 var(--ink); }
+  .tile--small svg { width: 30px; height: 30px; }
+  .tile--small b { font-size: 0.9rem; }
   .tile:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
   .tile:hover svg { transform: rotate(-8deg) scale(1.08); }
   .tile:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
@@ -133,6 +142,15 @@
   .row .mono a:hover { background-color: var(--yellow); }
   .row .links { display: flex; gap: 10px; }
   .row:hover { background: var(--tint); }
+  .row--flag { padding-block: 20px; background: var(--c); }
+  .row--flag:hover { background: var(--c); }
+  .row--flag b { font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: -0.03em; }
+  .row--flag b svg { width: 42px; height: 42px; }
+  .row--flag.c-finio { --c: var(--mint); }
+  .row--flag.c-chess { --c: var(--yellow); }
+  .row--small { padding-block: 10px; }
+  .row--small b { font-size: 1.05rem; }
+  .row--small b svg { width: 24px; height: 24px; }
 
   @media (max-width: 980px) {
     .hero { grid-template-columns: 1fr; }
@@ -141,9 +159,15 @@
   }
   @media (max-width: 560px) {
     .tiles { gap: 10px; padding: 14px; }
-    .tile { min-height: 104px; padding: 10px; }
-    .tile svg { width: 38px; height: 38px; }
+    .tile { min-height: 92px; padding: 10px; }
+    .tile svg { width: 36px; height: 36px; }
     .tile b { font-size: 0.92rem; }
+    .tile--flag { min-height: 128px; }
+    .tile--flag svg { width: 48px; height: 48px; }
+    .tile--flag b { font-size: 1.2rem; }
+    .tile--small { grid-column: span 6; min-height: 72px; }
+    .tile--small svg { width: 28px; height: 28px; }
+    .row--flag b { font-size: 1.35rem; }
     .row { grid-template-columns: 1fr; }
     .row .links { margin-top: 4px; }
     .intro p + p { display: none; }
@@ -175,14 +199,14 @@
 
         <p class="dock-title" id="pick-label">Pick an app <span>to see what it does</span></p>
         <div class="tiles" role="radiogroup" aria-labelledby="pick-label">
-          <input type="radio" name="p" id="r-finio" checked><label class="tile t-finio" for="r-finio"><svg aria-hidden="true"><use href="#g-finio"/></svg><b>Finio</b></label>
+          <input type="radio" name="p" id="r-finio" checked><label class="tile tile--flag t-finio" for="r-finio"><svg aria-hidden="true"><use href="#g-finio"/></svg><b>Finio</b></label>
+          <input type="radio" name="p" id="r-chess"><label class="tile tile--flag t-chess" for="r-chess"><svg aria-hidden="true"><use href="#g-chess"/></svg><b>Chess Stats</b></label>
           <input type="radio" name="p" id="r-combust"><label class="tile t-combust" for="r-combust"><svg aria-hidden="true"><use href="#g-combust"/></svg><b>Combust</b></label>
           <input type="radio" name="p" id="r-bookmark"><label class="tile t-bookmark" for="r-bookmark"><svg aria-hidden="true"><use href="#g-bookmark"/></svg><b>Bookmark</b></label>
-          <input type="radio" name="p" id="r-tree"><label class="tile t-tree" for="r-tree"><svg aria-hidden="true"><use href="#g-tree"/></svg><b>Tree</b></label>
-          <input type="radio" name="p" id="r-squoosh"><label class="tile t-squoosh" for="r-squoosh"><svg aria-hidden="true"><use href="#g-squoosh"/></svg><b>Squoosh</b></label>
-          <input type="radio" name="p" id="r-games"><label class="tile t-games" for="r-games"><svg aria-hidden="true"><use href="#g-games"/></svg><b>Games</b></label>
-          <input type="radio" name="p" id="r-scrappy"><label class="tile t-scrappy" for="r-scrappy"><svg aria-hidden="true"><use href="#g-scrappy"/></svg><b>Scrappy</b></label>
-          <input type="radio" name="p" id="r-chess"><label class="tile t-chess" for="r-chess"><svg aria-hidden="true"><use href="#g-chess"/></svg><b>Chess Review</b></label>
+          <input type="radio" name="p" id="r-tree"><label class="tile tile--small t-tree" for="r-tree"><svg aria-hidden="true"><use href="#g-tree"/></svg><b>Tree</b></label>
+          <input type="radio" name="p" id="r-squoosh"><label class="tile tile--small t-squoosh" for="r-squoosh"><svg aria-hidden="true"><use href="#g-squoosh"/></svg><b>Squoosh</b></label>
+          <input type="radio" name="p" id="r-games"><label class="tile tile--small t-games" for="r-games"><svg aria-hidden="true"><use href="#g-games"/></svg><b>Games</b></label>
+          <input type="radio" name="p" id="r-scrappy"><label class="tile tile--small t-scrappy" for="r-scrappy"><svg aria-hidden="true"><use href="#g-scrappy"/></svg><b>Scrappy</b></label>
         </div>
 
         <div class="panels" aria-live="polite">
@@ -192,6 +216,13 @@
             <p class="d">Personal finance that stays on your device. Accounts, budgets, goals and loans in rupees, no sign-up, no tracking. Encrypted backup if you want it.</p>
             <div class="tags"><span class="tag">PWA</span><span class="tag">offline</span><span class="tag">no account</span></div>
             <div class="acts"><a class="btn btn--mint" href="https://finio.slowatcoding.com/">Open Finio <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/finio"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+          </article>
+          <article class="panel" id="p-chess">
+            <h2>Chess Stats</h2>
+            <span class="addr">chess.slowatcoding.com</span>
+            <p class="d">A private home for all your chess games. Import from Chess.com, Lichess or any PGN, see where you win and lose, review games with Stockfish 19 on your device and train on 5.6 million Lichess puzzles. No account needed, no analytics.</p>
+            <div class="tags"><span class="tag">PWA</span><span class="tag">offline</span><span class="tag">Stockfish 19</span></div>
+            <div class="acts"><a class="btn btn--mint" href="https://chess.slowatcoding.com/">Open Chess Stats <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/chess"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
           </article>
           <article class="panel" id="p-combust">
             <h2>Combust</h2>
@@ -235,13 +266,6 @@
             <div class="tags"><span class="tag">PWA</span><span class="tag">offline</span></div>
             <div class="acts"><a class="btn btn--mint" href="https://scrappy.slowatcoding.com/">Open Scrappy <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/scrappy"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
           </article>
-          <article class="panel" id="p-chess">
-            <h2>Chess Review</h2>
-            <span class="addr">github.com/abhi-sawant/chess-review</span>
-            <p class="d">A Chrome extension. On a chess.com game, click the icon and the game is imported into Lichess and opened on its analysis board, ready for a full computer review.</p>
-            <div class="tags"><span class="tag">Chrome extension</span><span class="tag">Manifest V3</span></div>
-            <div class="acts"><a class="btn btn--mint" href="https://github.com/abhi-sawant/chess-review"><svg aria-hidden="true"><use href="#i-github"/></svg>Get it on GitHub</a></div>
-          </article>
         </div>
       </div>
     </div>
@@ -249,8 +273,8 @@
 
   <div class="band" aria-hidden="true">
     <div class="track">
-      <span>Finio</span><span>Combust</span><span>Bookmark</span><span>Tree</span><span>Squoosh</span><span>Games</span><span>Scrappy</span><span>Chess Review</span>
-      <span>Finio</span><span>Combust</span><span>Bookmark</span><span>Tree</span><span>Squoosh</span><span>Games</span><span>Scrappy</span><span>Chess Review</span>
+      <span>Finio</span><span>Chess Stats</span><span>Combust</span><span>Bookmark</span><span>Tree</span><span>Squoosh</span><span>Games</span><span>Scrappy</span>
+      <span>Finio</span><span>Chess Stats</span><span>Combust</span><span>Bookmark</span><span>Tree</span><span>Squoosh</span><span>Games</span><span>Scrappy</span>
     </div>
   </div>
 
@@ -259,14 +283,14 @@
       <h2 id="dir-h">Every address, in one place.</h2>
       <p class="lede">Each app has its own subdomain. Skip the picker and go straight there.</p>
       <ul class="rows">
-        <li class="row"><b><svg aria-hidden="true"><use href="#g-finio"/></svg>Finio</b><span class="mono"><a href="https://finio.slowatcoding.com/">finio.slowatcoding.com</a></span><span class="links"><a class="icon-link" href="https://github.com/abhi-sawant/finio" aria-label="Finio source on GitHub"><svg><use href="#i-github"/></svg></a></span></li>
+        <li class="row row--flag c-finio"><b><svg aria-hidden="true"><use href="#g-finio"/></svg>Finio</b><span class="mono"><a href="https://finio.slowatcoding.com/">finio.slowatcoding.com</a></span><span class="links"><a class="icon-link" href="https://github.com/abhi-sawant/finio" aria-label="Finio source on GitHub"><svg><use href="#i-github"/></svg></a></span></li>
+        <li class="row row--flag c-chess"><b><svg aria-hidden="true"><use href="#g-chess"/></svg>Chess Stats</b><span class="mono"><a href="https://chess.slowatcoding.com/">chess.slowatcoding.com</a></span><span class="links"><a class="icon-link" href="https://github.com/abhi-sawant/chess" aria-label="Chess Stats source on GitHub"><svg><use href="#i-github"/></svg></a></span></li>
         <li class="row"><b><svg aria-hidden="true"><use href="#g-combust"/></svg>Combust</b><span class="mono"><a href="https://combust.slowatcoding.com/">combust.slowatcoding.com</a></span><span class="links"><a class="icon-link" href="https://github.com/abhi-sawant/combust" aria-label="Combust source on GitHub"><svg><use href="#i-github"/></svg></a></span></li>
         <li class="row"><b><svg aria-hidden="true"><use href="#g-bookmark"/></svg>Bookmark</b><span class="mono"><a href="https://bookmark.slowatcoding.com/">bookmark.slowatcoding.com</a></span><span class="links"><a class="icon-link" href="https://github.com/abhi-sawant/bookmark" aria-label="Bookmark source on GitHub"><svg><use href="#i-github"/></svg></a></span></li>
-        <li class="row"><b><svg aria-hidden="true"><use href="#g-tree"/></svg>Tree</b><span class="mono"><a href="https://tree.slowatcoding.com/">tree.slowatcoding.com</a></span><span class="links"><a class="icon-link" href="https://github.com/abhi-sawant/tree" aria-label="Tree source on GitHub"><svg><use href="#i-github"/></svg></a></span></li>
-        <li class="row"><b><svg aria-hidden="true"><use href="#g-squoosh"/></svg>Squoosh</b><span class="mono"><a href="https://squoosh.slowatcoding.com/">squoosh.slowatcoding.com</a></span><span class="links"><a class="icon-link" href="https://github.com/abhi-sawant/squoosh" aria-label="Squoosh source on GitHub"><svg><use href="#i-github"/></svg></a></span></li>
-        <li class="row"><b><svg aria-hidden="true"><use href="#g-games"/></svg>Games</b><span class="mono"><a href="https://games.slowatcoding.com/">games.slowatcoding.com</a></span><span class="links"><a class="icon-link" href="https://github.com/abhi-sawant/games" aria-label="Games source on GitHub"><svg><use href="#i-github"/></svg></a></span></li>
-        <li class="row"><b><svg aria-hidden="true"><use href="#g-scrappy"/></svg>Scrappy</b><span class="mono"><a href="https://scrappy.slowatcoding.com/">scrappy.slowatcoding.com</a></span><span class="links"><a class="icon-link" href="https://github.com/abhi-sawant/scrappy" aria-label="Scrappy source on GitHub"><svg><use href="#i-github"/></svg></a></span></li>
-        <li class="row"><b><svg aria-hidden="true"><use href="#g-chess"/></svg>Chess Review</b><span class="mono"><a href="https://github.com/abhi-sawant/chess-review">github.com/abhi-sawant/chess-review</a></span><span class="links"><a class="icon-link" href="https://github.com/abhi-sawant/chess-review" aria-label="Chess Review source on GitHub"><svg><use href="#i-github"/></svg></a></span></li>
+        <li class="row row--small"><b><svg aria-hidden="true"><use href="#g-tree"/></svg>Tree</b><span class="mono"><a href="https://tree.slowatcoding.com/">tree.slowatcoding.com</a></span><span class="links"><a class="icon-link" href="https://github.com/abhi-sawant/tree" aria-label="Tree source on GitHub"><svg><use href="#i-github"/></svg></a></span></li>
+        <li class="row row--small"><b><svg aria-hidden="true"><use href="#g-squoosh"/></svg>Squoosh</b><span class="mono"><a href="https://squoosh.slowatcoding.com/">squoosh.slowatcoding.com</a></span><span class="links"><a class="icon-link" href="https://github.com/abhi-sawant/squoosh" aria-label="Squoosh source on GitHub"><svg><use href="#i-github"/></svg></a></span></li>
+        <li class="row row--small"><b><svg aria-hidden="true"><use href="#g-games"/></svg>Games</b><span class="mono"><a href="https://games.slowatcoding.com/">games.slowatcoding.com</a></span><span class="links"><a class="icon-link" href="https://github.com/abhi-sawant/games" aria-label="Games source on GitHub"><svg><use href="#i-github"/></svg></a></span></li>
+        <li class="row row--small"><b><svg aria-hidden="true"><use href="#g-scrappy"/></svg>Scrappy</b><span class="mono"><a href="https://scrappy.slowatcoding.com/">scrappy.slowatcoding.com</a></span><span class="links"><a class="icon-link" href="https://github.com/abhi-sawant/scrappy" aria-label="Scrappy source on GitHub"><svg><use href="#i-github"/></svg></a></span></li>
       </ul>
     </div>
   </section>

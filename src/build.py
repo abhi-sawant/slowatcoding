@@ -48,13 +48,13 @@ html[data-layout]:not([data-ready]) #layout { visibility: hidden; }
 import json
 APPS = [
  ("Finio","https://finio.slowatcoding.com/","https://github.com/abhi-sawant/finio","FinanceApplication","Personal finance that stays on your device. Accounts, budgets, goals and loans in rupees, no sign-up, no tracking."),
+ ("Chess Stats","https://chess.slowatcoding.com/","https://github.com/abhi-sawant/chess","GameApplication","A private home for all your chess games: import from Chess.com, Lichess or any PGN, see where you win and lose, review games with Stockfish 19 on your device and train on Lichess puzzles. No account needed, no analytics."),
  ("Combust","https://combust.slowatcoding.com/","https://github.com/abhi-sawant/combust","LifestyleApplication","A fuel tracker for your motorcycle. Log fill-ups, watch mileage and cost, fully offline."),
  ("Bookmark","https://bookmark.slowatcoding.com/","https://github.com/abhi-sawant/bookmark","UtilitiesApplication","Local-first link saving for Android and the web, with metadata fetched for you and no telemetry."),
  ("Tree","https://tree.slowatcoding.com/","https://github.com/abhi-sawant/tree","LifestyleApplication","A family tree generator with export to JSON, CSV, PNG, PDF, GEDCOM and a printable family book. Data stays in the browser."),
  ("Squoosh","https://squoosh.slowatcoding.com/","https://github.com/abhi-sawant/squoosh","MultimediaApplication","Fork of GoogleChromeLabs/squoosh: make images smaller with high-quality codecs, right in the browser."),
  ("Games","https://games.slowatcoding.com/","https://github.com/abhi-sawant/games","GameApplication","Offline puzzle, board and card games in one place: Sudoku, Minesweeper, 2048, Tic-tac-toe and dozens more. Installable PWA and Android app."),
- ("Scrappy","https://scrappy.slowatcoding.com/","https://github.com/abhi-sawant/scrappy","MultimediaApplication","Photo-dump carousel maker: pick a scrapbook template, drop in your photos and export slides that line up into one continuous collage when you swipe. Photos never leave your device."),
- ("Chess Review","https://github.com/abhi-sawant/chess-review","https://github.com/abhi-sawant/chess-review","BrowserApplication","A Chrome extension that sends a chess.com game to Lichess for a full computer review."),
+ ("Scrappy","https://scrappy.slowatcoding.com/","https://github.com/abhi-sawant/scrappy","MultimediaApplication","Photo-dump carousel maker: pick a scrapbook template, drop in your photos and export slides that line up into one continuous collage when you swipe. Photos never leave your device.")
 ]
 person = {"@type":"Person","@id":"https://slowatcoding.com/#author","name":"Abhishek Sawant","alternateName":"slowatcoding","url":"https://abhisawant.me/",
   "sameAs":["https://abhisawant.me/","https://github.com/abhi-sawant","https://instagram.com/slowpankha","https://x.com/slowpankha"]}
@@ -63,7 +63,7 @@ jsonld = {"@context":"https://schema.org","@graph":[
  {"@type":"WebPage","@id":"https://slowatcoding.com/#webpage","url":"https://slowatcoding.com/","name":"slowatcoding: personal projects by Abhishek Sawant","isPartOf":{"@id":"https://slowatcoding.com/#website"},"about":{"@id":"https://slowatcoding.com/#author"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://slowatcoding.com/og-image.png","width":1200,"height":630},"inLanguage":"en"},
  person,
  {"@type":"ItemList","@id":"https://slowatcoding.com/#projects","name":"Projects","itemListElement":[
-   {"@type":"ListItem","position":i+1,"item":{"@type":"SoftwareApplication","name":n,"url":u,"applicationCategory":c,"operatingSystem":"Web" if n!="Chess Review" else "Chrome","description":d,"codeRepository":r,"isAccessibleForFree":True,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://slowatcoding.com/#author"}}}
+   {"@type":"ListItem","position":i+1,"item":{"@type":"SoftwareApplication","name":n,"url":u,"applicationCategory":c,"operatingSystem":"Web","description":d,"codeRepository":r,"isAccessibleForFree":True,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://slowatcoding.com/#author"}}}
    for i,(n,u,r,c,d) in enumerate(APPS)]}
 ]}
 JSONLD = json.dumps(jsonld, ensure_ascii=False, separators=(",",":")).replace("</","<\\/")
@@ -74,8 +74,8 @@ page = f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>slowatcoding: personal projects by Abhishek Sawant</title>
-<meta name="description" content="Open-source personal projects by Abhishek Sawant: Combust, Bookmark, Finio, Tree, Squoosh, Games, Scrappy and Chess Review. Mostly local-first, mostly offline.">
-<meta name="keywords" content="slowatcoding, Abhishek Sawant, open source, side projects, PWA, local-first, offline-first, Combust, Bookmark, Finio, Tree, Squoosh, Games, Scrappy, Chess Review">
+<meta name="description" content="Open-source personal projects by Abhishek Sawant: Finio, Chess Stats, Combust, Bookmark, Tree, Squoosh, Games and Scrappy. Mostly local-first, mostly offline.">
+<meta name="keywords" content="slowatcoding, Abhishek Sawant, open source, side projects, PWA, local-first, offline-first, Combust, Bookmark, Finio, Tree, Squoosh, Games, Scrappy, Chess Stats">
 <meta name="author" content="Abhishek Sawant">
 <meta name="creator" content="Abhishek Sawant">
 <meta name="publisher" content="Abhishek Sawant">
@@ -104,7 +104,7 @@ page = f"""<!doctype html>
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://slowatcoding.com/">
 <meta property="og:title" content="slowatcoding: personal projects by Abhishek Sawant">
-<meta property="og:description" content="Open-source personal projects by Abhishek Sawant: Combust, Bookmark, Finio, Tree, Squoosh, Games, Scrappy and Chess Review. Mostly local-first, mostly offline.">
+<meta property="og:description" content="Open-source personal projects by Abhishek Sawant: Finio, Chess Stats, Combust, Bookmark, Tree, Squoosh, Games and Scrappy. Mostly local-first, mostly offline.">
 <meta property="og:image" content="https://slowatcoding.com/og-image.png">
 <meta property="og:image:secure_url" content="https://slowatcoding.com/og-image.png">
 <meta property="og:image:type" content="image/png">
@@ -117,7 +117,7 @@ page = f"""<!doctype html>
 <meta name="twitter:creator" content="@slowpankha">
 <meta name="twitter:url" content="https://slowatcoding.com/">
 <meta name="twitter:title" content="slowatcoding: personal projects by Abhishek Sawant">
-<meta name="twitter:description" content="Open-source personal projects by Abhishek Sawant: Combust, Bookmark, Finio, Tree, Squoosh, Games, Scrappy and Chess Review. Mostly local-first, mostly offline.">
+<meta name="twitter:description" content="Open-source personal projects by Abhishek Sawant: Finio, Chess Stats, Combust, Bookmark, Tree, Squoosh, Games and Scrappy. Mostly local-first, mostly offline.">
 <meta name="twitter:image" content="https://slowatcoding.com/og-image.png">
 <meta name="twitter:image:alt" content="The slowatcoding logo: a yellow SC monogram on a cobalt square with a pink offset shadow.">
 

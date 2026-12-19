@@ -33,3 +33,4 @@ jobs:
             .DS_Store
             src/**
             PRODUCT.md
+            CLAUDE.md
