@@ -12,7 +12,24 @@
     }
   }
   if (want === 'c') initWindows();
+  initTheme();
   root.dataset.ready = '';
+
+  function initTheme() {
+    const btn = document.getElementById('theme');
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    const paint = (t) => {
+      root.dataset.theme = t;
+      btn.setAttribute('aria-checked', String(t === 'dark'));
+    };
+    const saved = () => { try { return localStorage.getItem('slowatcoding-theme'); } catch (e) { return null; } };
+    paint(root.dataset.theme);
+    btn.addEventListener('click', () => {
+      paint(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      try { localStorage.setItem('slowatcoding-theme', root.dataset.theme); } catch (e) {}
+    });
+    system.addEventListener('change', () => { if (!saved()) paint(system.matches ? 'dark' : 'light'); });
+  }
 
   function initWindows() {
     const stage = document.getElementById('stage');

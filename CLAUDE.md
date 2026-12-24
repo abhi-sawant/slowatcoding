@@ -8,9 +8,9 @@ slowatcoding.com: a single static page listing Abhishek Sawant's open-source per
 
 - One page only. It is a project index, not a portfolio (that lives at abhisawant.me).
 - Every claim must be traceable to a project's README or live page. Never invent metrics, stars, store listings or live links (Squoosh must be labelled as a fork of GoogleChromeLabs/squoosh).
-- Projects are ranked in three tiers (Flagship / Mid-size / Ease of life, listed in `PRODUCT.md`) and every layout shows the hierarchy visually, never as text: A sizes the launcher tiles and directory rows by tier, B colours flagship rows and steps the row type size down, C sizes windows by tier. Do not put the tier names (or any "flagship" sticker, heading or tag) on the page.
+- Projects are ranked in three tiers (Flagship / Mid-size / Ease of life, listed in `PRODUCT.md`) and every layout shows the hierarchy visually, never as text: A sizes the launcher tiles and directory rows by tier, B inverts flagship rows and steps the row type size down, C sizes windows by tier and inverts flagship title bars. Do not put the tier names (or any "flagship" sticker, heading or tag) on the page.
 - Each project shows two actions: open the live app, read the source.
-- Visual language is neobrutalist, matching abhisawant.me: cobalt/mint/pink/yellow/lavender/sky/coral palette, hard ink borders, offset shadows, zero radius, Bricolage + Martian Mono (self-hosted in `assets/fonts/`).
+- Visual language is glass, documented in `DESIGN.md`: one ground and one ink per theme, no accent colour, Grenze Gotisch display behind three.js glass objects, frosted rounded panels, Bricolage + Martian Mono. Everything is self-hosted: add no third-party requests.
 
 ## Build
 
@@ -24,6 +24,8 @@ No dependencies, no tests, no linter. To preview, open `index.html` directly or 
 
 ## Architecture
 
+Three source files are inlined as one ES module (three.js is vendored in `assets/vendor/`, mapped by an import map; upgrading it means a new versioned folder): `src/glass.js` (the renderer, from a third-party CodePen; keep its credit and leave its shaders alone), `src/models.js` (one 3D object per project; chess loads the pen author's knight) and `src/glass-stage.js` (places them in each layout). It is progressive: without it, headings and icons still show. The theme toggle lives in `src/app.js`.
+
 The page ships three alternative layouts and picks one at random on every load (nothing stored).
 
 - `src/layouts/{a,b,c}.html` are each a **standalone, previewable HTML page** (own `<head>`, `<style>`, `<main id="main">`). `build.py` extracts only the `<style>` block and the `<main id="main">` contents from each.
@@ -36,6 +38,7 @@ The page ships three alternative layouts and picks one at random on every load (
 ### Adding or changing a project
 
 Project data is duplicated; update every place:
+0. A model in `src/models.js` under the same id as its sprite glyph.
 1. The cards in each of `src/layouts/a.html`, `b.html`, `c.html`, placed in the right tier group with that tier's modifier class (A: `tile--flag`/`tile--small`, `row--flag`/`row--small`; B: `entry--flag`/`--mid`/`--small`; C: `win--flag`/`--mid`/`--small`). Layout A also lists names in the marquee and needs a `#r-<id>:checked` rule for the panel; layout C windows are absolutely positioned per project in its desktop media query.
 2. `APPS` in `src/build.py` (JSON-LD).
 3. The project names in the meta description / keywords / og / twitter strings in `src/build.py`.

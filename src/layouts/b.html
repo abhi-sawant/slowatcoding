@@ -8,92 +8,59 @@
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/shared.css">
 <style>
-  body { background: var(--yellow); }
-  .site-head { background: var(--surface); }
-  html { interpolate-size: allow-keywords; }
+/* =============== B: ledger =============== */
+.hero { position: relative; height: max(600px, 92svh); }
+.hero:not(.has-glass) h1.word { padding: 30vh var(--gutter) 0; font: 600 clamp(3.4rem, 13vw, 6rem)/1 var(--black); }
+.hero.has-glass h1.word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.hero .lens { position: absolute; left: 50%; top: 46%; translate: -50% -50%; width: min(62vw, 56svh, 500px); aspect-ratio: 1; }
+.hero-side { position: absolute; right: var(--gutter); bottom: 28px; max-width: 25rem; padding: 18px 22px; border-radius: 16px; background: var(--glass); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); box-shadow: inset 0 0 0 1px var(--hair), inset 0 1.5px 0 var(--rim); }
+.pointer { display: inline-flex; align-items: center; gap: 10px; margin-top: 10px; font-weight: 700; }
+.pointer svg { width: 22px; height: 22px; }
+.ledger { border-top: 1px solid var(--hair); }
+details.entry { border-bottom: 1px solid var(--hair); }
+summary { list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+.sum { max-width: 1320px; margin: 0 auto; padding: 18px var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 14px clamp(14px, 3vw, 40px); align-items: center; }
+.name-wrap { min-width: 0; display: flex; align-items: center; gap: 14px; }
+.name { font: 600 clamp(3.2rem, 9vw, 6rem)/1.05 var(--black); transition: transform 0.4s var(--expo); }
+summary:hover .name { transform: translateX(10px); }
+.what { font: 500 0.75rem/1.5 var(--mono); text-align: right; opacity: 0.75; }
+.toggle { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent); }
+.toggle i { position: relative; width: 20px; height: 20px; }
+.toggle i::before, .toggle i::after { content: ""; position: absolute; inset: calc(50% - 1px) 0 auto; height: 2px; background: currentColor; transition: transform 0.35s var(--expo); }
+.toggle i::after { transform: rotate(90deg); }
+details[open] .toggle i::after { transform: none; }
+.entry--flag > summary { background: var(--ink); color: var(--ground); }
+.entry--flag .sum { padding-block: 34px; }
+.entry--flag + .entry--flag > summary { border-top: 1px solid color-mix(in srgb, var(--ground) 22%, transparent); }
+.entry--mid .name { font-size: clamp(2.8rem, 6.4vw, 4.4rem); }
+.entry--small .name { font-size: clamp(2.2rem, 4.6vw, 3rem); }
+.entry--small .sum { padding-block: 8px; }
+.entry--small .toggle { width: 42px; height: 42px; }
+.fork-sticker { font: 600 0.75rem var(--mono); padding: 2px 9px; border-radius: 99px; box-shadow: inset 0 0 0 1px currentColor; }
+.entry[open] .body { max-width: 1320px; margin: 20px auto 28px; width: calc(100% - 2 * var(--gutter)); border-radius: 24px; padding: clamp(20px, 3vw, 36px); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px 48px; align-items: stretch; }
+.body p.d { font-size: clamp(1.15rem, 1.8vw, 1.35rem); line-height: 1.45; max-width: 36ch; }
+.addr { display: inline-block; margin-top: 14px; font: 500 0.76rem var(--mono); color: var(--muted); word-break: break-all; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.glyph { position: relative; min-height: 320px; border-radius: 16px; overflow: clip; box-shadow: inset 0 0 0 1px var(--hair); }
+.glyph .qpc-glass-marquee { z-index: 0; font-size: 9rem; }
+.glyph .lens { position: absolute; inset: 8%; }
+.glyph { display: grid; place-items: center; }
+.glyph > svg { width: 40%; height: 40%; }
+.glyph.has-glass > svg { display: none; }
+.close { padding: clamp(64px, 9vw, 120px) var(--gutter) 0; }
+.close-in { max-width: 1320px; margin: 0 auto; padding: 28px clamp(20px, 3vw, 40px); border-radius: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+.close p { font: 600 clamp(2.2rem, 4.4vw, 3.6rem)/1.05 var(--black); max-width: 20ch; text-wrap: balance; }
 
-  /* ---------- Hero ---------- */
-  .hero { max-width: 1320px; margin: 0 auto; padding: clamp(28px, 5vw, 56px) var(--gutter) clamp(28px, 4vw, 44px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: 24px clamp(24px, 5vw, 72px); align-items: end; }
-  h1.word { font-weight: 800; font-size: clamp(2.7rem, 9.4vw, 6rem); line-height: 1; letter-spacing: -0.045em; font-variation-settings: "opsz" 96; display: flex; flex-wrap: wrap; gap: 0.08em 0.14em; align-items: center; }
-  h1.word span { display: inline-block; padding: 0.02em 0.16em 0.08em; border: var(--bw) solid var(--ink); box-shadow: var(--shadow); }
-  h1.word .w1 { background: var(--surface); transform: rotate(-1.5deg); }
-  h1.word .w2 { background: var(--pink); transform: rotate(2.5deg) translateY(-0.06em); }
-  h1.word .w3 { background: var(--cobalt); color: #fff; transform: rotate(-0.8deg); }
-  .hero-side { max-width: 24rem; padding-bottom: 6px; }
-  .hero-side p { font-size: 1.12rem; line-height: 1.45; }
-  .hero-side p strong { font-weight: 800; }
-  .pointer { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; font-weight: 800; }
-  .pointer svg { width: 28px; height: 28px; animation: nudge 1.8s var(--expo) infinite; }
-  @keyframes nudge { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(6px); } }
-
-  /* ---------- Ledger ---------- */
-  .ledger { border-top: var(--bw) solid var(--ink); background: var(--paper); }
-  .ledger-in { max-width: none; }
-  details.entry { --c: var(--surface); border-bottom: var(--bw) solid var(--ink); background: var(--paper); transition: background 0.3s var(--expo); }
-  details.entry:hover, details.entry[open] { background: var(--c); }
-  details.entry::details-content { block-size: 0; overflow: clip; transition: block-size 0.5s var(--expo), content-visibility 0.5s allow-discrete; }
-  details.entry[open]::details-content { block-size: auto; }
-
-  summary { list-style: none; cursor: pointer; }
-  summary::-webkit-details-marker { display: none; }
-  .sum { max-width: 1320px; margin: 0 auto; padding: clamp(14px, 2.2vw, 26px) var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 14px clamp(14px, 3vw, 40px); align-items: center; }
-  .name { font-weight: 800; font-size: clamp(2.6rem, 9vw, 6rem); line-height: 0.96; letter-spacing: -0.045em; font-variation-settings: "opsz" 96; transition: transform 0.4s var(--expo); transform-origin: left center; }
-  details.entry:hover .name { transform: translateX(10px); }
-  .what { font-family: var(--f-mono); font-size: 0.78rem; font-weight: 600; max-width: 15rem; text-align: right; line-height: 1.4; }
-  .toggle { width: 54px; height: 54px; display: grid; place-items: center; background: var(--surface); border: var(--bw) solid var(--ink); box-shadow: var(--shadow-sm); transition: transform 0.3s var(--spring), background 0.2s; }
-  .toggle i { position: relative; width: 22px; height: 22px; display: block; }
-  .toggle i::before, .toggle i::after { content: ""; position: absolute; background: var(--ink); left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; transition: transform 0.35s var(--spring); }
-  .toggle i::after { transform: rotate(90deg); }
-  summary:hover .toggle { transform: rotate(8deg) scale(1.06); background: var(--ink); }
-  summary:hover .toggle i::before, summary:hover .toggle i::after { background: var(--paper); }
-  details[open] .toggle i::after { transform: rotate(0deg); }
-  summary:focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; }
-  .fork-sticker { position: absolute; transform: rotate(-6deg); background: var(--yellow); border: 2px solid var(--ink); font-family: var(--f-mono); font-size: 0.76rem; font-weight: 700; padding: 3px 8px; margin: -4px 0 0 10px; box-shadow: 2px 2px 0 var(--ink); white-space: nowrap; }
-  .name-wrap { position: relative; min-width: 0; }
-
-  /* ---------- Flagship rows are full size and coloured, the rest step down ---------- */
-  details.entry--flag { background: var(--c); }
-  details.entry--flag .sum { padding-block: clamp(20px, 3vw, 36px); }
-  details.entry--mid .name { font-size: clamp(2.2rem, 6.2vw, 4.2rem); }
-  details.entry--small .name { font-size: clamp(1.8rem, 4.6vw, 2.9rem); }
-  details.entry--small .sum { padding-block: clamp(10px, 1.6vw, 16px); }
-  details.entry--small .toggle { width: 44px; height: 44px; }
-  details.entry--small .toggle i { width: 18px; height: 18px; }
-  details.entry--small .glyph { width: clamp(100px, 13vw, 160px); }
-
-  .body { max-width: 1320px; margin: 0 auto; padding: 4px var(--gutter) clamp(28px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px clamp(24px, 6vw, 96px); align-items: start; }
-  .body p.d { font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.4; max-width: 34ch; font-weight: 500; font-variation-settings: "opsz" 24; }
-  .body .addr { display: inline-block; margin-top: 16px; font-family: var(--f-mono); font-size: 0.78rem; background: var(--surface); border: 2px solid var(--ink); padding: 3px 9px; word-break: break-all; }
-  .body .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .body .acts { display: flex; flex-wrap: wrap; gap: 12px 14px; margin-top: 22px; }
-  .glyph { justify-self: end; width: clamp(120px, 18vw, 220px); aspect-ratio: 1; display: grid; place-items: center; background: var(--surface); border: var(--bw) solid var(--ink); box-shadow: var(--shadow-lg); transform: rotate(4deg); }
-  .glyph svg { width: 62%; height: 62%; }
-  details[open] .glyph { animation: pop 0.6s var(--spring) both; }
-  @keyframes pop { from { transform: rotate(-14deg) scale(0.6); } to { transform: rotate(4deg) scale(1); } }
-
-  details.c-finio { --c: var(--mint); }
-  details.c-combust { --c: var(--coral); }
-  details.c-bookmark { --c: var(--pink); }
-  details.c-tree { --c: var(--lavender); }
-  details.c-squoosh { --c: var(--sky); }
-  details.c-games { --c: var(--coral); }
-  details.c-scrappy { --c: var(--pink); }
-  details.c-chess { --c: var(--yellow); }
-  details.c-chess .glyph, details.c-chess .toggle { background: var(--surface); }
-
-  /* ---------- Close ---------- */
-  .close { background: var(--cobalt); color: #fff; --focus: var(--yellow); padding: clamp(44px, 7vw, 88px) var(--gutter); border-bottom: var(--bw) solid var(--ink); }
-  .close-in { max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; }
-  .close p { font-weight: 800; font-size: clamp(1.8rem, 4.4vw, 3.2rem); letter-spacing: -0.035em; line-height: 1; max-width: 18ch; text-shadow: 3px 3px 0 var(--ink); text-wrap: balance; }
-
-  @media (max-width: 760px) {
-    .hero { grid-template-columns: 1fr; }
-    .sum { grid-template-columns: minmax(0, 1fr) auto; }
-    .what { display: none; }
-    .toggle { width: 46px; height: 46px; }
-    .body { grid-template-columns: 1fr; }
-    .glyph { justify-self: start; width: 84px; order: -1; box-shadow: var(--shadow); }
-  }
+@media (max-width: 760px) {
+  .sum { grid-template-columns: minmax(0, 1fr) auto; }
+  .what { display: none; }
+  .entry[open] .body { grid-template-columns: minmax(0, 1fr); }
+  .glyph { order: -1; min-height: 240px; }
+  .hero-side { left: var(--gutter); }
+  .hero .lens { top: 40%; width: 78vw; }
+}
 </style>
 </head>
 <body id="top">
@@ -119,7 +86,7 @@
             <p class="d">Personal finance that stays on your device. Accounts, budgets, goals and loans in rupees, no sign-up, no tracking. Encrypted backup if you want it.</p>
             <span class="addr">finio.slowatcoding.com</span>
             <div class="tags"><span class="tag">PWA</span><span class="tag">offline</span><span class="tag">no account</span></div>
-            <div class="acts"><a class="btn btn--ink" href="https://finio.slowatcoding.com/">Open Finio <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/finio"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+            <div class="acts"><a class="btn btn--open" href="https://finio.slowatcoding.com/">Open Finio <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/finio"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
           </div>
           <div class="glyph" aria-hidden="true"><svg><use href="#g-finio"/></svg></div>
         </div>
@@ -132,7 +99,7 @@
             <p class="d">A private home for all your chess games. Import from Chess.com, Lichess or any PGN, see where you win and lose, review with Stockfish 19 on your device and train on 5.6 million Lichess puzzles.</p>
             <span class="addr">chess.slowatcoding.com</span>
             <div class="tags"><span class="tag">PWA</span><span class="tag">offline</span><span class="tag">no account needed</span><span class="tag">Stockfish 19</span></div>
-            <div class="acts"><a class="btn btn--ink" href="https://chess.slowatcoding.com/">Open Chess Stats <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/chess"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+            <div class="acts"><a class="btn btn--open" href="https://chess.slowatcoding.com/">Open Chess Stats <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/chess"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
           </div>
           <div class="glyph" aria-hidden="true"><svg><use href="#g-chess"/></svg></div>
         </div>
@@ -145,7 +112,7 @@
             <p class="d">A fuel tracker for your motorcycle. Log fill-ups, watch mileage and cost, and keep going without a network. An account is optional and only for sync.</p>
             <span class="addr">combust.slowatcoding.com</span>
             <div class="tags"><span class="tag">PWA</span><span class="tag">offline</span><span class="tag">optional sync</span></div>
-            <div class="acts"><a class="btn btn--ink" href="https://combust.slowatcoding.com/">Open Combust <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/combust"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+            <div class="acts"><a class="btn btn--open" href="https://combust.slowatcoding.com/">Open Combust <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/combust"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
           </div>
           <div class="glyph" aria-hidden="true"><svg><use href="#g-combust"/></svg></div>
         </div>
@@ -158,7 +125,7 @@
             <p class="d">Share a link from any app and it is saved on your device with the title, description and thumbnail fetched for you. Android app and web, no telemetry.</p>
             <span class="addr">bookmark.slowatcoding.com</span>
             <div class="tags"><span class="tag">Android</span><span class="tag">PWA</span><span class="tag">local-first</span></div>
-            <div class="acts"><a class="btn btn--ink" href="https://bookmark.slowatcoding.com/">Open Bookmark <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/bookmark"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+            <div class="acts"><a class="btn btn--open" href="https://bookmark.slowatcoding.com/">Open Bookmark <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/bookmark"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
           </div>
           <div class="glyph" aria-hidden="true"><svg><use href="#g-bookmark"/></svg></div>
         </div>
@@ -171,7 +138,7 @@
             <p class="d">Draw a family tree on a canvas, search the people, export to JSON, CSV, PNG, PDF, GEDCOM or a printable family book. Your data stays in the browser.</p>
             <span class="addr">tree.slowatcoding.com</span>
             <div class="tags"><span class="tag">PWA</span><span class="tag">offline</span><span class="tag">GEDCOM</span></div>
-            <div class="acts"><a class="btn btn--ink" href="https://tree.slowatcoding.com/">Open Tree <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/tree"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+            <div class="acts"><a class="btn btn--open" href="https://tree.slowatcoding.com/">Open Tree <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/tree"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
           </div>
           <div class="glyph" aria-hidden="true"><svg><use href="#g-tree"/></svg></div>
         </div>
@@ -184,7 +151,7 @@
             <p class="d">Make images smaller with high-quality codecs, right in the browser. Images are compressed locally and never uploaded. My self-hosted copy of Google's open-source app.</p>
             <span class="addr">squoosh.slowatcoding.com</span>
             <div class="tags"><span class="tag tag--fork">fork of GoogleChromeLabs/squoosh</span><span class="tag">PWA</span></div>
-            <div class="acts"><a class="btn btn--ink" href="https://squoosh.slowatcoding.com/">Open Squoosh <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/squoosh"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+            <div class="acts"><a class="btn btn--open" href="https://squoosh.slowatcoding.com/">Open Squoosh <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/squoosh"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
           </div>
           <div class="glyph" aria-hidden="true"><svg><use href="#g-squoosh"/></svg></div>
         </div>
@@ -197,7 +164,7 @@
             <p class="d">Offline puzzle, board and card games in one place: Sudoku, Minesweeper, 2048, Tic-tac-toe and dozens more. Installable PWA and Android app.</p>
             <span class="addr">games.slowatcoding.com</span>
             <div class="tags"><span class="tag">PWA</span><span class="tag">Android</span><span class="tag">offline</span></div>
-            <div class="acts"><a class="btn btn--ink" href="https://games.slowatcoding.com/">Open Games <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/games"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+            <div class="acts"><a class="btn btn--open" href="https://games.slowatcoding.com/">Open Games <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/games"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
           </div>
           <div class="glyph" aria-hidden="true"><svg><use href="#g-games"/></svg></div>
         </div>
@@ -210,7 +177,7 @@
             <p class="d">Photo-dump carousel maker: pick a scrapbook template, drop in your photos and export slides that line up into one continuous collage when you swipe. Photos never leave your device.</p>
             <span class="addr">scrappy.slowatcoding.com</span>
             <div class="tags"><span class="tag">PWA</span><span class="tag">offline</span></div>
-            <div class="acts"><a class="btn btn--ink" href="https://scrappy.slowatcoding.com/">Open Scrappy <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/scrappy"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+            <div class="acts"><a class="btn btn--open" href="https://scrappy.slowatcoding.com/">Open Scrappy <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper" href="https://github.com/abhi-sawant/scrappy"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
           </div>
           <div class="glyph" aria-hidden="true"><svg><use href="#g-scrappy"/></svg></div>
         </div>

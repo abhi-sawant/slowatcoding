@@ -8,107 +8,67 @@
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/shared.css">
 <style>
-  body { background: var(--lavender); }
-  .desk {
-    background-color: var(--lavender);
-    background-image: radial-gradient(var(--ink) 1.6px, transparent 1.7px);
-    background-size: 28px 28px;
-    background-position: 14px 14px;
-    padding: clamp(28px, 4vw, 56px) var(--gutter) clamp(48px, 6vw, 88px);
-    border-bottom: var(--bw) solid var(--ink);
-    overflow: clip;
-  }
-  .stage { position: relative; max-width: 1240px; margin: 0 auto; container-type: inline-size; display: grid; gap: 28px; }
-
-  .win {
-    --c: var(--yellow); --r: 0deg; --dx: 0px; --dy: 0px;
-    position: relative; background: var(--surface);
-    border: var(--bw) solid var(--ink); box-shadow: var(--shadow-lg);
-    transform: translate(var(--dx), var(--dy)) rotate(var(--r));
-    transition: transform 0.5s var(--spring), box-shadow 0.2s;
-  }
-  .win.dragging { transition: none; box-shadow: 14px 14px 0 var(--ink); cursor: grabbing; }
-  .bar {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 8px 12px; background: var(--c); border-bottom: var(--bw) solid var(--ink);
-    font-weight: 800; font-size: 0.95rem; letter-spacing: -0.01em; cursor: grab; touch-action: none; user-select: none;
-  }
-  .bar .dots { display: flex; gap: 6px; }
-  .bar .dots i { width: 12px; height: 12px; border: 2px solid var(--ink); background: var(--surface); display: block; }
-  .bar .dots i:first-child { background: var(--ink); }
-  .url { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: var(--bw) solid var(--ink); background: var(--paper); }
-  .url a { font-family: var(--f-mono); font-size: 0.78rem; font-weight: 600; text-decoration: none; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; background: var(--surface); border: 2px solid var(--ink); padding: 4px 8px; transition: background 0.2s; }
-  .url a:hover { background: var(--yellow); }
-  .url a b { font-weight: 800; color: var(--cobalt); }
-  .url svg { width: 16px; height: 16px; flex: none; }
-  .wb { padding: 16px 16px 18px; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: start; }
-  .gl { width: 64px; height: 64px; display: grid; place-items: center; background: var(--c); border: var(--bw) solid var(--ink); box-shadow: var(--shadow-sm); }
-  .gl svg { width: 40px; height: 40px; }
-  .win h2 { font-weight: 800; font-size: 1.9rem; line-height: 1; letter-spacing: -0.035em; font-variation-settings: "opsz" 48; align-self: center; }
-  .wb p.d { grid-column: 1 / -1; margin-top: 8px; font-size: 1rem; line-height: 1.45; }
-  .wb .tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .wb .acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-
-  .w-finio { --c: var(--mint); } .w-combust { --c: var(--coral); } .w-bookmark { --c: var(--pink); }
-  .w-tree { --c: var(--lavender); } .w-squoosh { --c: var(--sky); } .w-chess { --c: var(--yellow); } .w-games { --c: var(--coral); } .w-scrappy { --c: var(--pink); }
-
-  /* tiers */
-  .win--flag { box-shadow: 12px 12px 0 var(--ink); }
-  .win--flag .wb { padding: 20px 20px 22px; }
-  .win--flag .gl { width: 80px; height: 80px; }
-  .win--flag .gl svg { width: 52px; height: 52px; }
-  .win--flag h2 { font-size: 2.4rem; }
-  .win--flag .wb p.d { font-size: 1.05rem; }
-  .win--small { box-shadow: var(--shadow); }
-  .win--small .bar { padding-block: 6px; font-size: 0.88rem; }
-  .win--small .wb { padding: 12px 12px 14px; gap: 4px 10px; }
-  .win--small .gl { width: 46px; height: 46px; }
-  .win--small .gl svg { width: 30px; height: 30px; }
-  .win--small h2 { font-size: 1.4rem; }
-  .win--small .wb p.d { font-size: 0.92rem; margin-top: 6px; }
-
-  /* readme window */
-  .readme { --c: var(--ink); }
-  .readme .bar { color: var(--paper); }
-  .readme .bar .dots i { border-color: var(--paper); background: transparent; }
-  .readme .bar .dots i:first-child { background: var(--pink); }
-  .readme .rb { padding: clamp(18px, 3vw, 28px); }
-  .readme h1 { font-weight: 800; font-size: clamp(3.4rem, 7.4cqw, 5.6rem); line-height: 0.88; letter-spacing: -0.045em; font-variation-settings: "opsz" 96; text-wrap: balance; }
-  .readme h1 span { background: var(--cobalt); color: #fff; padding: 0 0.1em 0.04em; border: var(--bw) solid var(--ink); display: inline-block; box-shadow: var(--shadow); transform: rotate(-1.5deg); }
-  .readme p { margin-top: 18px; max-width: 34ch; font-size: 1.1rem; }
-  .readme p strong { font-weight: 800; }
-  .status { display: flex; justify-content: space-between; gap: 12px; padding: 6px 14px; border-top: var(--bw) solid var(--ink); background: var(--paper); font-family: var(--f-mono); font-size: 0.76rem; font-weight: 600; }
-
-  .note { background: var(--yellow); border: var(--bw) solid var(--ink); box-shadow: var(--shadow); padding: 14px 16px; font-weight: 700; max-width: 18rem; transform: rotate(3deg); position: relative; }
-  .note::before { content: ""; position: absolute; top: -14px; left: 50%; width: 76px; height: 24px; margin-left: -38px; background: rgba(255,255,255,0.7); border: 2px solid var(--ink); transform: rotate(-3deg); }
-
-  /* mobile / narrow: simple stack with gentle tilt */
-  .win:where(:nth-child(odd)) { --r: -0.8deg; }
-  .win:where(:nth-child(even)) { --r: 0.9deg; }
-  .win .bar { cursor: default; touch-action: auto; }
-
-  /* desktop: pinned desktop with overlap */
-  @media (min-width: 1040px) {
-    .stage { display: block; height: 1480px; }
-    .stage > * { position: absolute; }
-    .win { width: clamp(300px, 27cqw, 340px); }
-    .win--flag { width: clamp(300px, 28cqw, 368px); }
-    .win--small { width: clamp(272px, 24cqw, 300px); }
-    .win .bar { cursor: grab; touch-action: none; }
-    .readme { left: 0; top: 0; width: clamp(380px, 40cqw, 500px); --r: -0.8deg; }
-    .w-finio { left: 42cqw; top: 6px; --r: -1.2deg; }
-    .w-chess { left: auto; right: 0; top: 70px; --r: 1.4deg; }
-    .w-combust { left: 2%; top: 470px; --r: 1.3deg; }
-    .w-bookmark { left: 31%; top: 540px; --r: -1.4deg; }
-    .w-tree { left: auto; right: 2%; top: 620px; --r: 1.6deg; }
-    .w-squoosh { left: 6%; top: 900px; --r: -1.2deg; }
-    .w-games { left: 33%; top: 960px; --r: 1.1deg; }
-    .w-scrappy { left: auto; right: 6%; top: 960px; --r: -1.3deg; }
-    .note { left: 1%; top: 1350px; }
-  }
-  @media (max-width: 1039px) {
-    .note { justify-self: center; margin-top: 8px; }
-  }
+/* =============== C: windows =============== */
+.backdrop { position: fixed; inset: 0; z-index: -1; }
+.backdrop .qpc-glass-marquee { z-index: 0; }
+.desk { padding: 104px var(--gutter) 24px; overflow: clip; }
+.stage { position: relative; max-width: 1240px; margin: 0 auto; container-type: inline-size; display: grid; gap: 24px; }
+.win { --dx: 0px; --dy: 0px; border-radius: 16px; overflow: clip; transform: translate(var(--dx), var(--dy)); transition: box-shadow 0.2s; }
+.win.dragging { box-shadow: inset 0 0 0 1px var(--hair), inset 0 1.5px 0 var(--rim), 0 40px 70px -20px var(--drop); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--hair); font-weight: 700; font-size: 0.85rem; user-select: none; }
+.bar .dots { display: flex; gap: 6px; }
+.bar .dots i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 45%, transparent); }
+.url { display: flex; align-items: center; gap: 8px; padding: 8px 14px 0; }
+.url a { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; font: 500 0.75rem var(--mono); padding: 6px 12px; border-radius: 99px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--hair); color: var(--muted); }
+.url a b { color: var(--ink); }
+.url svg { width: 15px; height: 15px; flex: none; }
+.wb { padding: 16px 16px 18px; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; }
+.gl { width: 58px; height: 58px; display: grid; place-items: center; border-radius: 14px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--hair), inset 0 1.5px 0 var(--rim); }
+.gl svg { width: 36px; height: 36px; }
+.win h2 { font: 600 2.3rem/1 var(--black); align-self: center; }
+.wb p.d { grid-column: 1 / -1; margin-top: 8px; font-size: 0.98rem; line-height: 1.45; }
+.tags, .acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.acts { gap: 8px; margin-top: 10px; }
+.win--flag { background: var(--glass-strong); }
+.win--flag .wb { padding: 20px 20px 22px; }
+.win--flag .gl { width: 80px; height: 80px; border-radius: 18px; background: var(--ink); color: var(--ground); }
+.win--flag .gl svg { width: 52px; height: 52px; }
+.win--flag h2 { font-size: 3rem; }
+.win--flag .bar { background: var(--ink); color: var(--ground); }
+.win--flag .bar .dots i { box-shadow: inset 0 0 0 1px var(--ground); }
+.win--small .bar { padding-block: 7px; }
+.win--small .wb { padding: 12px 12px 14px; gap: 4px 10px; }
+.win--small .gl { width: 42px; height: 42px; border-radius: 10px; }
+.win--small .gl svg { width: 26px; height: 26px; }
+.win--small h2 { font-size: 1.75rem; }
+.win--small .wb p.d { font-size: 0.9rem; }
+.readme .rb { padding: 0 0 clamp(18px, 3vw, 28px); }
+.readme-stage { position: relative; height: 260px; overflow: clip; }
+.readme-stage .qpc-glass-marquee { z-index: 0; font-size: 7rem; }
+.readme-stage .lens { position: absolute; inset: 6% 22%; }
+.readme h1 { padding: 8px clamp(18px, 3vw, 28px) 0; font: 600 clamp(3.4rem, 7cqw, 5.4rem)/0.95 var(--black); }
+.readme p { padding: 12px clamp(18px, 3vw, 28px) 0; max-width: 40ch; }
+.status { display: flex; justify-content: space-between; padding: 8px 14px; border-top: 1px solid var(--hair); font: 500 0.75rem var(--mono); }
+.note { padding: 12px 18px; border-radius: 99px; font-weight: 700; font-size: 0.92rem; }
+@media (min-width: 1040px) {
+  .stage { display: block; height: 1530px; }
+  .stage > * { position: absolute; }
+  .win { width: clamp(300px, 27cqw, 340px); }
+  .win--flag { width: clamp(300px, 28cqw, 368px); }
+  .win--small { width: clamp(272px, 24cqw, 300px); }
+  .bar { cursor: grab; touch-action: none; }
+  .readme { left: 0; top: 0; width: clamp(380px, 39cqw, 480px); }
+  .w-finio { left: 41cqw; top: 0; }
+  .w-chess { right: 0; top: 76px; }
+  .w-combust { left: 2%; top: 610px; }
+  .w-bookmark { left: 32%; top: 570px; }
+  .w-tree { right: 2%; top: 660px; }
+  .w-squoosh { left: 6%; top: 1040px; }
+  .w-games { left: 34%; top: 1010px; }
+  .w-scrappy { right: 5%; top: 1060px; }
+  .note { left: 42%; top: 1440px; }
+}
+@media (max-width: 1039px) { .note { justify-self: center; } }
 </style>
 </head>
 <body id="top">
@@ -135,7 +95,7 @@
           <div class="gl"><svg aria-hidden="true"><use href="#g-finio"/></svg></div><h2>Finio</h2>
           <p class="d">Personal finance that stays on your device. Budgets, goals and loans in rupees, no sign-up, no tracking.</p>
           <div class="tags"><span class="tag">PWA</span><span class="tag">offline</span><span class="tag">no account</span></div>
-          <div class="acts"><a class="btn btn--mint btn--sm" href="https://finio.slowatcoding.com/">Open Finio <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper btn--sm" href="https://github.com/abhi-sawant/finio"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+          <div class="acts"><a class="btn btn--open btn--sm" href="https://finio.slowatcoding.com/">Open Finio <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper btn--sm" href="https://github.com/abhi-sawant/finio"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
         </div>
       </article>
 
@@ -146,7 +106,7 @@
           <div class="gl"><svg aria-hidden="true"><use href="#g-chess"/></svg></div><h2>Chess Stats</h2>
           <p class="d">A private home for your chess games. Import from Chess.com, Lichess or PGN, see where you win and lose, review with Stockfish 19 and train on 5.6 million puzzles.</p>
           <div class="tags"><span class="tag">PWA</span><span class="tag">offline</span><span class="tag">no account needed</span></div>
-          <div class="acts"><a class="btn btn--mint btn--sm" href="https://chess.slowatcoding.com/">Open Chess Stats <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper btn--sm" href="https://github.com/abhi-sawant/chess"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+          <div class="acts"><a class="btn btn--open btn--sm" href="https://chess.slowatcoding.com/">Open Chess Stats <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper btn--sm" href="https://github.com/abhi-sawant/chess"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
         </div>
       </article>
 
@@ -157,7 +117,7 @@
           <div class="gl"><svg aria-hidden="true"><use href="#g-combust"/></svg></div><h2>Combust</h2>
           <p class="d">A fuel tracker for your motorcycle. Log fill-ups, watch mileage and cost, offline. Account only if you want sync.</p>
           <div class="tags"><span class="tag">PWA</span><span class="tag">offline</span><span class="tag">optional sync</span></div>
-          <div class="acts"><a class="btn btn--mint btn--sm" href="https://combust.slowatcoding.com/">Open Combust <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper btn--sm" href="https://github.com/abhi-sawant/combust"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+          <div class="acts"><a class="btn btn--open btn--sm" href="https://combust.slowatcoding.com/">Open Combust <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper btn--sm" href="https://github.com/abhi-sawant/combust"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
         </div>
       </article>
 
@@ -168,7 +128,7 @@
           <div class="gl"><svg aria-hidden="true"><use href="#g-bookmark"/></svg></div><h2>Bookmark</h2>
           <p class="d">Share a link from any app and it is saved on your device, with title and thumbnail fetched for you. Android and web.</p>
           <div class="tags"><span class="tag">Android</span><span class="tag">PWA</span><span class="tag">local-first</span></div>
-          <div class="acts"><a class="btn btn--mint btn--sm" href="https://bookmark.slowatcoding.com/">Open Bookmark <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper btn--sm" href="https://github.com/abhi-sawant/bookmark"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+          <div class="acts"><a class="btn btn--open btn--sm" href="https://bookmark.slowatcoding.com/">Open Bookmark <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper btn--sm" href="https://github.com/abhi-sawant/bookmark"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
         </div>
       </article>
 
@@ -179,7 +139,7 @@
           <div class="gl"><svg aria-hidden="true"><use href="#g-tree"/></svg></div><h2>Tree</h2>
           <p class="d">A family tree generator. Draw it on a canvas, export to GEDCOM, PDF or a printable family book. Data stays in your browser.</p>
           <div class="tags"><span class="tag">PWA</span><span class="tag">offline</span><span class="tag">GEDCOM</span></div>
-          <div class="acts"><a class="btn btn--mint btn--sm" href="https://tree.slowatcoding.com/">Open Tree <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper btn--sm" href="https://github.com/abhi-sawant/tree"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+          <div class="acts"><a class="btn btn--open btn--sm" href="https://tree.slowatcoding.com/">Open Tree <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper btn--sm" href="https://github.com/abhi-sawant/tree"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
         </div>
       </article>
 
@@ -190,7 +150,7 @@
           <div class="gl"><svg aria-hidden="true"><use href="#g-squoosh"/></svg></div><h2>Squoosh</h2>
           <p class="d">Shrink images with high-quality codecs, right in the browser, never uploaded. My self-hosted copy of Google's open-source app.</p>
           <div class="tags"><span class="tag tag--fork">fork of GoogleChromeLabs/squoosh</span></div>
-          <div class="acts"><a class="btn btn--mint btn--sm" href="https://squoosh.slowatcoding.com/">Open Squoosh <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper btn--sm" href="https://github.com/abhi-sawant/squoosh"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+          <div class="acts"><a class="btn btn--open btn--sm" href="https://squoosh.slowatcoding.com/">Open Squoosh <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper btn--sm" href="https://github.com/abhi-sawant/squoosh"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
         </div>
       </article>
 
@@ -201,7 +161,7 @@
           <div class="gl"><svg aria-hidden="true"><use href="#g-games"/></svg></div><h2>Games</h2>
           <p class="d">Offline puzzle, board and card games: Sudoku, Minesweeper, 2048 and dozens more. Installable, and on Android too.</p>
           <div class="tags"><span class="tag">PWA</span><span class="tag">Android</span><span class="tag">offline</span></div>
-          <div class="acts"><a class="btn btn--mint btn--sm" href="https://games.slowatcoding.com/">Open Games <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper btn--sm" href="https://github.com/abhi-sawant/games"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+          <div class="acts"><a class="btn btn--open btn--sm" href="https://games.slowatcoding.com/">Open Games <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper btn--sm" href="https://github.com/abhi-sawant/games"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
         </div>
       </article>
 
@@ -212,7 +172,7 @@
           <div class="gl"><svg aria-hidden="true"><use href="#g-scrappy"/></svg></div><h2>Scrappy</h2>
           <p class="d">Photo dumps that keep going when you swipe. Scrapbook templates cut into Instagram carousel slides, all on your device.</p>
           <div class="tags"><span class="tag">PWA</span><span class="tag">offline</span></div>
-          <div class="acts"><a class="btn btn--mint btn--sm" href="https://scrappy.slowatcoding.com/">Open Scrappy <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper btn--sm" href="https://github.com/abhi-sawant/scrappy"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
+          <div class="acts"><a class="btn btn--open btn--sm" href="https://scrappy.slowatcoding.com/">Open Scrappy <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--paper btn--sm" href="https://github.com/abhi-sawant/scrappy"><svg aria-hidden="true"><use href="#i-github"/></svg>Source</a></div>
         </div>
       </article>
 

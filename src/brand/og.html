@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<meta charset="utf-8">
+<link rel="stylesheet" href="/assets/shared.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  .qpc-glass-marquee { font-size: 250px; }
+  p { position: absolute; z-index: 1; left: 0; right: 0; bottom: 44px; margin: 0; text-align: center; font: 600 30px var(--ui); }
+</style>
+<script type="importmap">{"imports":{"three":"/assets/vendor/three-0.187.0/build/three.module.min.js","three/addons/":"/assets/vendor/three-0.187.0/addons/","/src/models.js":"/src/brand/models-og.js"}}</script>
+<div class="qpc-glass-marquee"><ul><li>slowatcoding</li></ul></div>
+<p>Personal projects by Abhishek Sawant</p>
+<script type="module">
+  import { createGlassMarquee } from '../glass.js';
+  await document.fonts.load('600 250px "Grenze Gotisch"');
+  createGlassMarquee({ el: document.querySelector('.qpc-glass-marquee'), model: 'mark', rotation: { x: 0, y: -22, z: 0 }, scale: 0.72, textPosition: 'behind', refraction: 0.35, blur: 0.05, aberration: 0.4, zRadius: 0.5, speed: 0, spin: 0, tilt: 0 });
+</script>
+</html>

@@ -9,8 +9,8 @@
   "display": "standalone",
   "orientation": "any",
   "categories": ["developer", "productivity"],
-  "theme_color": "#2A3BFF",
-  "background_color": "#F1EFFF",
+  "theme_color": "#EDECF2",
+  "background_color": "#EDECF2",
   "icons": [
     { "src": "/icon1.png", "sizes": "96x96", "type": "image/png", "purpose": "any" },
     { "src": "/apple-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },

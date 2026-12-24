@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Plain static HTML/CSS (user's choice). Single page, no build step required. Prototypes are static HTML; the chosen one is optimised afterwards.
+Plain static HTML/CSS (user's choice), one page, built by `python src/build.py`. three.js, the knight model and all fonts are served from this domain (no third-party requests); the page must stay usable without it.
 
 ## Users
 
@@ -39,7 +39,7 @@ Projects to list (name, live URL, repo, facts taken from each README / live page
 - **Scrappy**: https://scrappy.slowatcoding.com/ , github.com/abhi-sawant/scrappy. Carousel maker: scrapbook templates designed as one continuous panorama, exported as 1080-wide PNG slides (1:1 or 4:5) for Instagram carousels; photos stay on device (IndexedDB). Vanilla JS installable PWA.
 - **Chess Stats**: https://chess.slowatcoding.com/ , github.com/abhi-sawant/chess. A private home for all your chess games: import from Chess.com, Lichess or any PGN, see where you win and lose, review games with Stockfish 19 on device, train on 5.6 million Lichess puzzles. Runs and stores everything in the browser, no account needed (optional account only for sync), no analytics, installable and offline. Replaces the retired Chess Review extension, which is no longer listed.
 
-Tiers (stated by the user, binding). They are internal names for hierarchy only and must never appear as text on the site; each layout shows the hierarchy through size, colour and order alone:
+Tiers (stated by the user, binding). They are internal names for hierarchy only and must never appear as text on the site; each layout shows the hierarchy through size, tone (flagships are inverted) and order alone:
 - **Flagship**: Finio, Chess Stats.
 - **Mid-size**: Combust, Bookmark.
 - **Ease of life**: Tree, Squoosh, Games, Scrappy.
@@ -48,7 +48,7 @@ Constraints: single page; list should be easy to extend as projects are added; a
 
 ## Brand Commitments
 
-Neobrutalist, in the same visual language as https://abhisawant.me/ (binding, stated by the user): cobalt field, hard ink borders and offset shadows, zero radius, stickers and tape, Bricolage + Martian Mono, loud palette (cobalt, mint, pink, yellow, lavender, sky, coral on paper/night). The name "slowatcoding" and the handle "slowpankha" are the identity. The pen-name framing is the author's own.
+Glass (adopted 2026-12-24, stated by the user; replaces the earlier neobrutalist commitment, so the site no longer matches abhisawant.me): a flat off-white or near-black ground with one ink and no accent colour, very large Grenze Gotisch lettering scrolling behind real refracting glass objects (three.js), frosted rounded panels, colour only from light splitting in the glass. Light and dark themes are both first-class. Bricolage for body text, Martian Mono for addresses. The glass renderer is Alessandro Moschetti's QPC Glass Marquee (codepen.io/qpcmos) and keeps its credit. The name "slowatcoding" and the handle "slowpankha" are the identity. The pen-name framing is the author's own.
 
 ## Evidence on Hand
 
@@ -63,4 +63,4 @@ Real project names, URLs, repos and README descriptions (above). Absent: screens
 
 ## Accessibility & Inclusion
 
-Not specified beyond baseline: readable contrast on the loud palette, keyboard-reachable links, reduced-motion respected.
+Not specified beyond baseline: readable contrast through the frosted panels in both themes, keyboard-reachable links, reduced-motion respected.
